@@ -516,6 +516,26 @@ clicks first; ocean and terrain resolve to no id and are no-ops). So
 every visible instance of a country remains clickable without the ghosts
 carrying listeners at all.
 
+Touch and pen taps don't go through click events at all (`map/taps.js`).
+A tablet's click after a touch is unreliable: Chrome's touch adjustment
+can move it onto a neighboring element, and a click can be dropped, or a
+quick select-then-confirm read as a double tap. `onTap` recognizes a tap
+from pointer events instead (one pointer, under 12px of movement, under
+800ms) and hands over the touch-down point (fingers drift as they lift).
+WorldMap resolves it with `_activateAt`, the same geometric path as a
+ghost or ocean click (`_resolveIdAt`; pin drop/confirm in pin mode).
+The browser's own click that follows is ignored by every map listener
+(`isTapClick`: within 700ms and 60px of the tap, not a mouse). Mouse
+clicks keep the element listeners. A click that lands on the svg (the
+press and release targets differed) resolves at the press position, so
+2px of drift across a border no longer picks the neighbor. In
+`_resolveIdAt`, a visible tiny-island dot (`_findTinyDotIdAt`) wins over
+an assist hull when the point is on no country's land. `game.js` does the
+same for its "tap anywhere to advance" shortcut (`onTap` on the root, round
+area only, not buttons), and the confirm click's own suppression is now
+a 150ms window instead of a one-shot flag that a dropped click would have
+left armed.
+
 `translateExtent`'s x bound is set to `[-Infinity, Infinity]` when
 wrapping is on (still `[0, width]` for y — panning off the top/bottom
 stays blocked as before) — d3-zoom's own clamping math degrades to a

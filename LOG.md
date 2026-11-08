@@ -3,6 +3,33 @@
 Newest entries at the top. See `DESIGN.md` for the architecture this log
 refers to.
 
+## 2026-11-08 — Reliable taps on tablets
+
+Reported: on a tablet (US States) taps often didn't register and took
+several tries; check everything. Couldn't reproduce a dropped tap in
+emulated Chromium or Firefox (WebKit won't run on this machine, missing
+system libraries), but the browser's click after a touch is the weak
+link: it can be retargeted (Chrome's touch adjustment), dropped, or read
+as a double tap, and the map relied on it. Map taps are now recognized
+from pointer events (`map/taps.js`) and resolved geometrically from the
+touch-down point; the browser's following click is ignored. The game's
+tap-to-advance uses the same recognizer, and its confirm-click guard is a
+150ms window (a one-shot flag would have eaten the next tap if the
+browser dropped the confirm's click). Two more fixes found along the way:
+a mouse click whose press and release fall on different states resolves
+at the press point (2px of drift made Delaware pick New Jersey), and a
+visible tiny-island dot beats another country's invisible assist hull.
+
+Verified with Playwright (scratch scripts, deleted after), taps with 12px
+radius and 5px drift: every US state (incl. DC via its hull) by touch and
+mouse in Chromium and Firefox; every country in Europe, Oceania (incl.
+dots), Asia (shown via a wrap ghost) and Africa, and every Chinese
+province; full 3-tap rounds (select, confirm, advance) at 250 and
+120ms between taps in map-click mode, and in pin mode in both browsers;
+Map explore taps. Test pitfalls worth knowing: Firefox rounds tap
+coordinates to whole px, the map sits below the header (add the viewport
+offset to projected points), and every drifting test tap pans the map.
+
 ## 2026-11-06 — Tiny-island dots grow with zoom
 
 Reported: zooming in, the islands got smaller too fast. Two causes: the

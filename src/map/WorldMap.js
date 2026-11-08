@@ -10,6 +10,7 @@ import { feature, mesh, merge, neighbors } from "topojson-client";
 import { zoom, zoomIdentity } from "d3-zoom";
 import { select } from "d3-selection";
 import { Delaunay } from "d3-delaunay";
+import { onTap } from "./taps.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 // Keyed by dataset.projection (see core/datasets.js) so datasets.js itself
@@ -270,6 +271,9 @@ const TINY_AREA_PX = 12;
 const TINY_DOT_PX = 2.5;
 const TINY_DOT_GROWTH = 0.6;
 const TINY_DOT_MAX_PX = 8;
+// Extra reach (screen px) of a dot for taps and hover beyond its drawn
+// size — a finger on a 3px dot is rarely dead centre.
+const TINY_DOT_SLOP_PX = 6;
 // Only features with no comparably big land neighbor get the outline:
 // on Vatican, Monaco or Luxembourg a land-colored blob would just paint
 // over the borders that show where they are. Saint Martin / Sint Maarten
@@ -859,7 +863,8 @@ export class WorldMap {
         const isFirstForId = !this.featuresById.has(f.id);
         if (isFirstForId) this.featuresById.set(f.id, path);
 
-        path.addEventListener("click", () => {
+        path.addEventListener("click", (event) => {
+          if (this._taps.isTapClick(event)) return; // a touch tap, already handled (see onTap below)
           if (this.clickEnabled && this.onClick) this.onClick(f.id);
         });
 
@@ -874,6 +879,7 @@ export class WorldMap {
         hitArea.setAttribute("class", "country-hitarea");
         hitArea.style.display = "none"; // shown only if the shape qualifies, in _reflow
         hitArea.addEventListener("click", (event) => {
+          if (this._taps.isTapClick(event)) return;
           if (!this.clickEnabled || !this.onClick) return;
           // Not unconditionally this hull's own id: the hull renders
           // above every country path, so it also intercepts clicks that
@@ -1129,6 +1135,7 @@ export class WorldMap {
       // (below) — see it for the three-step breakdown.
       this.svg.addEventListener("click", (event) => {
         if (!this.clickEnabled) return;
+        if (this._taps.isTapClick(event)) return; // a touch tap, already handled (see onTap below)
         // In map-click mode, anything interactive on the home copy (a
         // playable country path, a hull hit-area) handles its own click —
         // skip exactly those. Everything else (ghost content, ocean,
@@ -1142,68 +1149,30 @@ export class WorldMap {
         // here regardless.
         const t = event.target;
         if (!this.pinMode && (t?.classList?.contains("country-hitarea") || t?.dataset?.id)) return;
-        const [x, y] = this._screenToLocalXY(event.clientX, event.clientY);
-
-        // Re-clicking the pin that's already down confirms, instead of
-        // re-dropping it where it already is — the pin-mode equivalent of
-        // map-click's re-click-to-confirm.
-        //
-        // Decided geometrically, right here, rather than by putting a
-        // clickable circle over the pin and letting the browser hit-test
-        // it. That was the original approach and it kept failing: the
-        // element only existed on the home copy, and a map that wraps
-        // (every region now) frequently displays the pin via a ghost copy
-        // instead — Asia's own default framing does, with no panning at
-        // all. Cloning the circle into each ghost didn't fix it either,
-        // because ghost groups are `pointer-events: none` wholesale. Since
-        // `x, y` above is already folded back into the home copy's own
-        // coordinate space, one distance check covers the home copy and
-        // every ghost at once, with no dependence on `<use>` hit-testing
-        // semantics.
-        if (this.pinLonLat && this._onPinConfirm) {
-          const pinPoint = this.projection(this.pinLonLat);
-          if (pinPoint) {
-            // The x-difference is computed *modularly* under wrap, not
-            // linearly: the fold above maps every click into
-            // [_homeLeft, _homeLeft + _wrapPeriod), so a pin sitting near
-            // one edge of that period (i.e. near the antimeridian) and a
-            // click landing visually just across the seam would otherwise
-            // measure almost a full world-width apart and re-drop instead
-            // of confirming. Shortest-way-around is the actual on-screen
-            // distance. A no-op whenever wrap is off or the pair is
-            // nowhere near the seam.
-            let dx = x - pinPoint[0];
-            if (this.wrapEnabled && this._wrapPeriod) {
-              const p = this._wrapPeriod;
-              dx = ((dx % p) + p) % p;
-              if (dx > p / 2) dx -= p;
-            }
-            // Compare in *screen* px so the tolerance means the same thing
-            // at every zoom level, matching how the pin marker itself is
-            // drawn at a constant on-screen size.
-            const screenDist = Math.hypot(dx, y - pinPoint[1]) * this.currentTransform.k;
-            if (screenDist <= PIN_RADIUS_PX + PIN_CONFIRM_PADDING_PX) {
-              this._onPinConfirm();
-              return;
-            }
-          }
-        }
-
-        const lonlat = this.projection.invert?.([x, y]);
-        if (!lonlat || !Number.isFinite(lonlat[0]) || !Number.isFinite(lonlat[1])) return;
-        if (this.pinMode) {
-          this._dropPinAt(lonlat[0], lonlat[1]);
-          if (this.onClick) this.onClick(lonlat[0], lonlat[1], this._findContainingId(lonlat[0], lonlat[1]));
-        } else {
-          // Ghost-country click (map-click mode): report the same id the
-          // home path's own listeners would have — hull assists included
-          // (see _resolveIdAt). Ocean/terrain resolves to null — not a
-          // selection, so nothing fires.
-          const id = this._resolveIdAt(x, y);
-          if (id && this.onClick) this.onClick(id);
-        }
+        // Where the button went down, not where it came up: a mouse that
+        // drifts a pixel or two across a border between press and release
+        // makes the browser send the click to the svg (the two elements'
+        // common ancestor), and the release point is then already on the
+        // neighbor — clicking Delaware picked New Jersey.
+        const d = this._lastPress;
+        const pressed = d && event.timeStamp - d.t < 1000 && Math.hypot(event.clientX - d.x, event.clientY - d.y) <= 8;
+        this._activateAt(pressed ? d.x : event.clientX, pressed ? d.y : event.clientY);
+      });
+      this._lastPress = null; // { x, y, t } of the last pointerdown on the map
+      this.viewportEl.addEventListener("pointerdown", (event) => {
+        this._lastPress = { x: event.clientX, y: event.clientY, t: event.timeStamp };
       });
     }
+
+    // Touch and pen: taps are recognized from pointer events (see
+    // taps.js for why the browser's own click can't be trusted on a
+    // tablet) and resolved geometrically from the raw finger position,
+    // the same way a ghost-copy click is — never by which element the
+    // browser decided was hit. The click the browser sends afterwards is
+    // ignored by every listener above (`isTapClick`).
+    this._taps = onTap(this.viewportEl, (event) => {
+      if (this.clickEnabled) this._activateAt(event.clientX, event.clientY);
+    });
 
     if (!this.pinMode) {
       // Hover cue for map-click mode — see _onPointerMoveForHover for why
@@ -1232,6 +1201,73 @@ export class WorldMap {
     // Initial layout keeps whatever transform we were constructed with
     // (identity by default) instead of forcibly resetting it.
     this._reflow({ resetZoom: false });
+  }
+
+  // A click (mouse, or the svg-level fallback) or a touch tap at a client
+  // position, resolved geometrically: pin mode drops/confirms the pin,
+  // map-click mode selects the country there (hull assists and tiny-island
+  // dots included — see _resolveIdAt).
+  _activateAt(clientX, clientY) {
+    const [x, y] = this._screenToLocalXY(clientX, clientY);
+
+    // Re-clicking the pin that's already down confirms, instead of
+    // re-dropping it where it already is — the pin-mode equivalent of
+    // map-click's re-click-to-confirm.
+    //
+    // Decided geometrically, right here, rather than by putting a
+    // clickable circle over the pin and letting the browser hit-test
+    // it. That was the original approach and it kept failing: the
+    // element only existed on the home copy, and a map that wraps
+    // (every region now) frequently displays the pin via a ghost copy
+    // instead — Asia's own default framing does, with no panning at
+    // all. Cloning the circle into each ghost didn't fix it either,
+    // because ghost groups are `pointer-events: none` wholesale. Since
+    // `x, y` above is already folded back into the home copy's own
+    // coordinate space, one distance check covers the home copy and
+    // every ghost at once, with no dependence on `<use>` hit-testing
+    // semantics.
+    if (this.pinLonLat && this._onPinConfirm) {
+      const pinPoint = this.projection(this.pinLonLat);
+      if (pinPoint) {
+        // The x-difference is computed *modularly* under wrap, not
+        // linearly: the fold above maps every click into
+        // [_homeLeft, _homeLeft + _wrapPeriod), so a pin sitting near
+        // one edge of that period (i.e. near the antimeridian) and a
+        // click landing visually just across the seam would otherwise
+        // measure almost a full world-width apart and re-drop instead
+        // of confirming. Shortest-way-around is the actual on-screen
+        // distance. A no-op whenever wrap is off or the pair is
+        // nowhere near the seam.
+        let dx = x - pinPoint[0];
+        if (this.wrapEnabled && this._wrapPeriod) {
+          const p = this._wrapPeriod;
+          dx = ((dx % p) + p) % p;
+          if (dx > p / 2) dx -= p;
+        }
+        // Compare in *screen* px so the tolerance means the same thing
+        // at every zoom level, matching how the pin marker itself is
+        // drawn at a constant on-screen size.
+        const screenDist = Math.hypot(dx, y - pinPoint[1]) * this.currentTransform.k;
+        if (screenDist <= PIN_RADIUS_PX + PIN_CONFIRM_PADDING_PX) {
+          this._onPinConfirm();
+          return;
+        }
+      }
+    }
+
+    const lonlat = this.projection.invert?.([x, y]);
+    if (!lonlat || !Number.isFinite(lonlat[0]) || !Number.isFinite(lonlat[1])) return;
+    if (this.pinMode) {
+      this._dropPinAt(lonlat[0], lonlat[1]);
+      if (this.onClick) this.onClick(lonlat[0], lonlat[1], this._findContainingId(lonlat[0], lonlat[1]));
+    } else {
+      // Ghost-country click (map-click mode): report the same id the
+      // home path's own listeners would have — hull assists included
+      // (see _resolveIdAt). Ocean/terrain resolves to null — not a
+      // selection, so nothing fires.
+      const id = this._resolveIdAt(x, y);
+      if (id && this.onClick) this.onClick(id);
+    }
   }
 
   _makeUse(targetId) {
@@ -1621,14 +1657,15 @@ export class WorldMap {
             // Clickable like the country's own path (the dot is bigger
             // than the land under it, so geometry alone would miss).
             path.dataset.id = f.id;
-            path.addEventListener("click", () => {
+            path.addEventListener("click", (event) => {
+              if (this._taps.isTapClick(event)) return;
               if (this.clickEnabled && this.onClick) this.onClick(f.id);
             });
           }
           this.tinyGroup.appendChild(path);
           // Outer ring only: an atoll's lagoon is a hole in the data, and
           // a dot with a hole reads as a ring.
-          const part = { path, coords: [coords[0]], width: 0 };
+          const part = { path, id: playable && !this.pinMode ? f.id : null, coords: [coords[0]], width: 0, cx: 0, cy: 0, stroke: 0 };
           this._tinyParts.push(part);
           if (!this._tinyPartsById.has(f.id)) this._tinyPartsById.set(f.id, []);
           this._tinyPartsById.get(f.id).push(path);
@@ -1638,6 +1675,7 @@ export class WorldMap {
     for (const part of this._tinyParts) {
       part.path.setAttribute("d", this.pathGen({ type: "Polygon", coordinates: part.coords }) ?? "");
       part.width = Math.sqrt(areaOf(part.coords));
+      [part.cx, part.cy] = this.pathGen.centroid({ type: "Polygon", coordinates: part.coords });
     }
   }
 
@@ -1648,11 +1686,12 @@ export class WorldMap {
   _updateTinyIslands() {
     const k = this.currentTransform?.k || 1;
     const dot = Math.min(TINY_DOT_MAX_PX, TINY_DOT_PX * k ** TINY_DOT_GROWTH);
-    for (const { path, width } of this._tinyParts) {
-      const w = dot - width * k;
+    for (const part of this._tinyParts) {
+      const w = dot - part.width * k;
+      part.stroke = Math.max(0, w);
       const display = w > 0 ? "" : "none";
-      if (path.style.display !== display) path.style.display = display;
-      if (w > 0) path.style.strokeWidth = `${w.toFixed(2)}px`;
+      if (part.path.style.display !== display) part.path.style.display = display;
+      if (w > 0) part.path.style.strokeWidth = `${w.toFixed(2)}px`;
     }
   }
 
@@ -1798,6 +1837,25 @@ export class WorldMap {
     return null;
   }
 
+  // A tiny-island dot (see TINY_AREA_PX) at base projected point (x, y):
+  // the dot is bigger than the islet under it, so a tap or ghost click on
+  // its outline misses the real geometry. Nearest dot whose drawn radius
+  // (plus TINY_DOT_SLOP_PX) reaches the point, playable ones only.
+  _findTinyDotIdAt(x, y) {
+    const k = this.currentTransform?.k || 1;
+    let best = null;
+    let bestDist = Infinity;
+    for (const part of this._tinyParts) {
+      if (!part.id || !(part.stroke > 0)) continue;
+      const dist = Math.hypot(part.cx - x, part.cy - y) * k;
+      if (dist <= (part.width * k + part.stroke) / 2 + TINY_DOT_SLOP_PX && dist < bestDist) {
+        best = part.id;
+        bestDist = dist;
+      }
+    }
+    return best;
+  }
+
   // Minimum distance, in *screen* px at the current zoom, from base
   // projected point (x, y) to any vertex of feature `f`'s outline. Only
   // used to arbitrate tap-assist conflicts (see _resolveIdAt), where the
@@ -1852,6 +1910,13 @@ export class WorldMap {
       lonlat && Number.isFinite(lonlat[0]) && Number.isFinite(lonlat[1])
         ? this._findContainingId(lonlat[0], lonlat[1])
         : null;
+    // Off every country's real land, a tiny-island dot that's drawn there
+    // wins over an invisible assist hull reaching across it — Nauru's hull
+    // covered nearby Kiribati dots.
+    if (!containing) {
+      const dotId = this._findTinyDotIdAt(x, y);
+      if (dotId) return dotId;
+    }
     const assistId = this._findAssistIdAt(x, y);
     if (!assistId || assistId === containing) return containing ?? assistId;
     if (!containing) return assistId;

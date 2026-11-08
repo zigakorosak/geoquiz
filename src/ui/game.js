@@ -13,6 +13,7 @@ import { renderPrompt } from "./prompts.js";
 import { renderAnswerInput } from "./inputs.js";
 import { createHamburgerMenu } from "./hamburgerMenu.js";
 import { loadSettings } from "../core/settings.js";
+import { onTap } from "../map/taps.js";
 
 export function renderGame(
   container,
@@ -215,7 +216,7 @@ export function renderGame(
   let selection = null;
   let phase = "answering"; // "answering" | "result"
   let active = true; // false once we've left this round loop (summary or exit)
-  let suppressNextRootAdvance = false;
+  let suppressRootAdvanceUntil = 0; // see attemptConfirm
   let lastTransform = null; // carried forward between rounds when keepZoom is on
   let timerInterval = null;
   let roundStartedAt = null;
@@ -307,7 +308,14 @@ export function renderGame(
     // will go on to bubble up to the root's "click anywhere advances"
     // listener below. Without this, that single click would both confirm
     // *and* immediately advance, and the result would never be visible.
-    suppressNextRootAdvance = true;
+    // A short window rather than a one-shot "skip the next click" flag: a
+    // touch tap confirms from pointerup (see map/taps.js), and the click
+    // the browser may or may not send after it must not decide whether
+    // the player's next deliberate tap advances. The confirming event
+    // reaches the root listeners within the same dispatch, so 150ms is
+    // ample, and short enough not to swallow a quick tap to move on
+    // (the browser's late echo click is filtered by isTapClick instead).
+    suppressRootAdvanceUntil = performance.now() + 150;
     if (autoNextDelay > 0) {
       // `active` guards against firing after Back/Home/Restart tore this
       // game down while the timeout was pending.
@@ -349,11 +357,17 @@ export function renderGame(
   // the prompt, empty space) also advances — the action button remains the
   // explicit way to do it, this is just a shortcut.
   root.addEventListener("click", (e) => {
-    if (suppressNextRootAdvance) {
-      suppressNextRootAdvance = false;
-      return;
-    }
+    if (rootTaps.isTapClick(e)) return; // a touch tap, handled below
+    if (performance.now() < suppressRootAdvanceUntil) return;
     if (active && phase === "result" && !actionButton.contains(e.target)) goNext();
+  });
+  // Touch: the same shortcut from a recognized tap (map/taps.js), on the
+  // round itself only — buttons and the header (menu, Restart, Back)
+  // still act on their own clicks.
+  const rootTaps = onTap(root, (e) => {
+    if (performance.now() < suppressRootAdvanceUntil) return;
+    if (!roundArea.contains(e.target) || e.target.closest?.("button, a, input, select, textarea")) return;
+    if (active && phase === "result") goNext();
   });
 
   function renderSummary() {

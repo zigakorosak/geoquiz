@@ -368,3 +368,18 @@ such rings (`unwrapRing` in WorldMap.js).
   event.target; the svg listener's `target === svg` guard dropped them.
   Lesson: on a "still broken" report, ask/verify the user's browser and
   test in it — `npx playwright install firefox` works here.
+
+### Tablet taps: don't trust the click after a touch (Nov 2026)
+"Taps don't register on my tablet" couldn't be reproduced in emulated
+Chromium/Firefox, and WebKit (iPad) can't run here. Rather than guess
+which browser quirk it was, taps now bypass click synthesis entirely
+(`map/taps.js`, resolved geometrically). Sweep pitfalls that produced
+fake failures along the way, each costing a round:
+- Firefox delivers whole-px coordinates — aim at integer points with a
+  few px of margin, or a point 0.8px inside a border tests the neighbor.
+- Projected points need the map viewport's own page offset (it sits
+  below the header); without it every dot aim was 44px off.
+- Any drifting test tap/click pans the map; recompute aim points before
+  each tap, or the run slowly walks targets off-screen.
+- A country's centroid isn't on its land when it has overseas parts
+  (France → Spain).
