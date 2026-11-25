@@ -10,7 +10,7 @@ Live at **[zigakorosak.com/geoquiz](https://zigakorosak.com/geoquiz/)**.
 
 ## Features
 
-- **Countries, Capitals, Flags, Emblems, and Currencies** subjects (cities
+- **Countries, Capitals, Flags, Emblems, Currencies, and Languages** subjects (cities
   on the roadmap), each with its own question/answer combinations.
 - **Five answer styles**: type the name, pick it from 2–6 multiple-choice
   options, pick the right flag/emblem from an image grid, click the map,

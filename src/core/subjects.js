@@ -35,5 +35,9 @@ export const subjects = [
     datasetKey: "countries",
     attributeKeys: ["name", "currency", "region"],
   },
+  // Name, map and languages: "which country speaks …" works both typed
+  // and on the map (any country with exactly those official languages
+  // counts), and "what do they speak in …" takes any one of them typed.
+  { key: "languages", label: "Languages", available: true, datasetKey: "countries", attributeKeys: ["name", "location", "language"] },
   { key: "cities", label: "Cities", available: false },
 ];

@@ -8,7 +8,7 @@ const sections = [
   {
     title: "Playing a game",
     items: [
-      "Games → pick a subject (Countries, Capitals, Flags, Emblems or Currencies).",
+      "Games → pick a subject (Countries, Capitals, Flags, Emblems, Currencies or Languages).",
       "Choose what you're shown, how you'll answer, and which part of the world to play.",
       "Under America you'll also find US States, and under Asia the provinces of China.",
       "Pick your answer, then press Confirm — or tap your choice again to confirm it.",

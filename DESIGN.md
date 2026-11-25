@@ -159,7 +159,7 @@ Each attribute entry describes one quizzable fact about an item:
 | `checkAnswer(guess, item)` | correctness check |
 | `formatAnswer(item)` | human-readable value for feedback |
 
-Seven attributes: `name`, `capital`, `currency`, and `region` (all text
+Eight attributes: `name`, `capital`, `currency`, `language` and `region` (all text
 prompt; answerable by typed-guess, with accent/case/punctuation-
 insensitive matching, *or* multiple choice — `answerKinds: ["text-guess",
 "multiple-choice"]`); `location` (map-highlight prompt / map-click *or*
@@ -175,6 +175,16 @@ enough (as `currency`/`region` did, reusing `text`/`text-guess`+
 or registering a new widget kind in `prompts.js`/`inputs.js` if not (as
 `flag`/`emblem` did, adding `"image"`/`"picture-choice"`). The wizard,
 engine, and game screen need no changes either way.
+
+`language` is a list per item (every official language, from
+world-countries, a few names normalized in generate-data.mjs). Its value
+is the whole list joined ("French, German, Italian, Romansh"), which is
+what a prompt or a multiple-choice option shows; a typed answer counts if
+it names any one of them (or an alias, `LANGUAGE_ALIASES`). Its optional
+`typeableValues(item)` gives text-guess one suggestion per language, and
+multiple choice drops any distractor its own `checkAnswer` would accept
+(France's "French" as an option for Switzerland). The Languages subject
+pairs it with `name` and `location`.
 
 `flag`/`emblem` both check correctness by *item identity*
 (`checkAnswer: (guessId, item) => guessId === item.id`), not by their

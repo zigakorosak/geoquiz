@@ -114,6 +114,7 @@ export function renderMapExplore(container, { datasetKey = "countries", onBack, 
       ["Name means", item.meaning ? `“${item.meaning}”` : null],
       ["Capital", item.capital],
       ["Currency", item.currency],
+      [item.languages?.length > 1 ? "Languages" : "Language", item.languages?.join(", ")],
     ]) {
       if (!value) continue;
       const dt = document.createElement("dt");

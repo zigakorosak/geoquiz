@@ -3,6 +3,18 @@
 Newest entries at the top. See `DESIGN.md` for the architecture this log
 refers to.
 
+## 2026-11-25 — Languages
+
+Every country now carries its official languages (`languages`, from
+world-countries; Austria's "Austro-Bavarian German" and Switzerland's
+"Swiss German" read German, Moldavian reads Romanian, Persian drops its
+"(Farsi)"; Somaliland and Northern Cyprus hand-filled). New `language`
+attribute and **Languages** game (name / map / languages, any direction).
+Shown as the whole list; a typed answer needs only one of them, with a
+few aliases (Slovenian, Farsi, Norwegian, Tagalog, ...). Multiple choice
+never offers a distractor that would also count as right. Map explore
+cards list them too.
+
 ## 2026-11-08 — Reliable taps on tablets
 
 Reported: on a tablet (US States) taps often didn't register and took

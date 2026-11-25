@@ -90,6 +90,9 @@ const renderers = {
       const value = attr.getValue(candidate);
       if (value == null || seenValues.has(value)) continue;
       if (questionAttr && questionAttr.getValue(candidate) === questionValue) continue;
+      // A value that overlaps the target's yet isn't the same (France's
+      // "French" for Switzerland's four languages) would be accepted too.
+      if (attr.checkAnswer(value, item)) continue;
       seenValues.add(value);
       distractorValues.push(value);
     }
@@ -238,13 +241,16 @@ const renderers = {
     // across ~235 countries), and one <option> per *item* filled the
     // autocomplete dropdown with dozens of identical entries.
     const seenValues = new Set();
+    // One suggestion per typeable value: languages are offered one at a
+    // time (attributes.js), not as each country's whole list.
     for (const item of dataset.items) {
-      const value = attr.getValue(item);
-      if (value == null || seenValues.has(value)) continue;
-      seenValues.add(value);
-      const option = document.createElement("option");
-      option.value = value;
-      datalist.appendChild(option);
+      for (const value of attr.typeableValues ? attr.typeableValues(item) : [attr.getValue(item)]) {
+        if (value == null || seenValues.has(value)) continue;
+        seenValues.add(value);
+        const option = document.createElement("option");
+        option.value = value;
+        datalist.appendChild(option);
+      }
     }
 
     const input = document.createElement("input");
@@ -253,7 +259,7 @@ const renderers = {
     input.setAttribute("autocomplete", "off");
     input.setAttribute("autocapitalize", "off");
     input.setAttribute("spellcheck", "false");
-    input.placeholder = `Type the ${attr.label.toLowerCase()}...`;
+    input.placeholder = attr.placeholder ?? `Type the ${attr.label.toLowerCase()}...`;
 
     const feedback = document.createElement("div");
     feedback.className = "answer-feedback";
@@ -287,7 +293,7 @@ const renderers = {
         input.classList.add(correct ? "input--correct" : "input--wrong");
         feedback.textContent = correct
           ? "Correct!"
-          : `Correct answer: ${ambiguous ? "e.g. " : ""}${attr.formatAnswer(item)}`;
+          : `Correct answer: ${ambiguous ? "e.g. " : ""}${(attr.typeableValues?.(item).length ?? 1) > 1 ? "any of " : ""}${attr.formatAnswer(item)}`;
       },
     };
   },

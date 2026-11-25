@@ -25,6 +25,25 @@ function normalizeText(value) {
     .trim();
 }
 
+// Other names a player might type for a language than the one the data
+// uses (generate-data.mjs's languageNames) — keyed by the data's name.
+const LANGUAGE_ALIASES = {
+  Slovene: ["Slovenian"],
+  Persian: ["Farsi"],
+  "Norwegian Bokmål": ["Norwegian", "Bokmal"],
+  "Norwegian Nynorsk": ["Norwegian", "Nynorsk"],
+  Filipino: ["Tagalog"],
+  Maldivian: ["Dhivehi"],
+  Kirundi: ["Rundi"],
+  Chewa: ["Chichewa"],
+  Burmese: ["Myanmar"],
+  Khmer: ["Cambodian"],
+  Greenlandic: ["Kalaallisut"],
+  Chinese: ["Mandarin"],
+  Malay: ["Malaysian"],
+  Sami: ["Saami"],
+};
+
 export const attributes = {
   name: {
     key: "name",
@@ -87,6 +106,37 @@ export const attributes = {
     getValue: (item) => item.currency,
     checkAnswer: (guess, item) => normalizeText(guess) === normalizeText(item.currency),
     formatAnswer: (item) => item.currency,
+  },
+  // A country's official languages — all of them (Switzerland has four),
+  // shown together as one value ("French, German, Italian, Romansh"), so as
+  // a question it reads as "the country whose official languages are …".
+  // Like currency it's shared ("Spanish" alone fits 20-odd countries), and
+  // QuizSession's consistent-set check accepts any of those.
+  //
+  // As an answer, typing any ONE of the country's languages counts (no one
+  // should have to list all eleven of South Africa's); a multiple-choice
+  // option is the whole list, which matches as itself. `typeableValues`
+  // feeds text-guess's suggestions one language at a time instead of the
+  // lists, and is also what inputs.js uses to keep a distractor that would
+  // count as right (Switzerland's question offering "French") off the
+  // options.
+  language: {
+    key: "language",
+    label: "Languages",
+    canBePrompt: true,
+    canBeAnswer: true,
+    promptKind: "text",
+    answerKinds: ["text-guess", "multiple-choice"],
+    getValue: (item) => (item.languages?.length ? item.languages.join(", ") : null),
+    typeableValues: (item) => item.languages ?? [],
+    placeholder: "Type a language...",
+    checkAnswer: (guess, item) => {
+      const g = normalizeText(guess);
+      if (g === "" || !item.languages?.length) return false;
+      const names = [item.languages.join(", "), ...item.languages.flatMap((l) => [l, ...(LANGUAGE_ALIASES[l] ?? [])])];
+      return names.some((n) => normalizeText(n) === g);
+    },
+    formatAnswer: (item) => item.languages.join(", "),
   },
   // The broad continent (world-countries' own `region` — "Europe",
   // "Africa", "Americas", "Asia", "Oceania" — "Antarctic" never occurs in

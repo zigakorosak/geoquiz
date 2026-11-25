@@ -136,6 +136,27 @@ const CURRENCY_OVERRIDES = {
   Micronesia: "United States dollar", // uses USD; world-countries ships an empty `currencies`
 };
 
+// world-countries' own `languages` is keyed by ISO 639-3 code with an
+// English name — every official language, so unlike currency all of them
+// are kept (Switzerland's four). Sorted by name, and a few upstream names
+// mapped to the one a player would type: Austria's "Austro-Bavarian
+// German" and Switzerland's "Swiss German" are officially German,
+// Moldova's "Moldavian" is Romanian. Other spellings a player might type
+// (Slovenian, Farsi, Norwegian, ...) are accepted at check time instead,
+// see attributes.js's LANGUAGE_ALIASES.
+const LANGUAGE_RENAMES = {
+  "Austro-Bavarian German": "German",
+  "Swiss German": "German",
+  Moldavian: "Romanian",
+  "Persian (Farsi)": "Persian",
+  Nauru: "Nauruan",
+};
+
+function languageNames(languages) {
+  const names = Object.values(languages ?? {}).map((n) => LANGUAGE_RENAMES[n] ?? n);
+  return names.length ? [...new Set(names)].sort((a, b) => a.localeCompare(b)) : null;
+}
+
 const MAP_RESOLUTION = "50m"; // one of: 110m (coarse), 50m (medium), 10m (fine, large)
 // Target raster dimensions for flags/emblems. rsvg-convert's default
 // preserveAspectRatio ("xMidYMid meet") fits each source's own aspect
@@ -268,6 +289,7 @@ const EXTRA_TERRITORIES = [
       // below) — the Euro, unilaterally adopted despite Kosovo being
       // outside the Eurozone proper.
       currency: primaryCurrencyName(kosovoSource.currencies),
+      languages: languageNames(kosovoSource.languages),
       ...resolveFlagAndEmblem(kosovoSource.cca2),
       independent: kosovoSource.independent,
       area: kosovoSource.area,
@@ -290,6 +312,7 @@ const EXTRA_TERRITORIES = [
       // Its own unrecognized currency, not used anywhere with an ISO 4217
       // code (no cca2 to look one up by regardless) — public knowledge.
       currency: "Somaliland shilling",
+      languages: ["Arabic", "Somali"],
       flagUrl: null,
       emblemUrl: null,
       independent: false,
@@ -311,6 +334,7 @@ const EXTRA_TERRITORIES = [
       capitalLatLng: [35.1856, 33.3823],
       flagEmoji: null,
       currency: "Turkish lira", // uses Turkey's currency, not its own
+      languages: ["Turkish"],
       flagUrl: null,
       emblemUrl: null,
       independent: false,
@@ -371,6 +395,7 @@ const gameCountries = countries
     capitalLatLng: findCapitalLatLng(c.name.common, c.cca2, c.capital?.[0] ?? null),
     flagEmoji: c.flag,
     currency: CURRENCY_OVERRIDES[c.name.common] ?? primaryCurrencyName(c.currencies),
+    languages: languageNames(c.languages),
     ...resolveFlagAndEmblem(c.cca2),
     independent: c.independent,
     area: c.area,
@@ -408,8 +433,9 @@ if (missingCapitalLatLng.length) {
 const withFlag = gameCountries.filter((c) => c.flagUrl).length;
 const withEmblem = gameCountries.filter((c) => c.emblemUrl).length;
 const withCurrency = gameCountries.filter((c) => c.currency).length;
+const withLanguages = gameCountries.filter((c) => c.languages).length;
 console.log(
-  `\nFlags: ${withFlag}/${gameCountries.length}. Emblems: ${withEmblem}/${gameCountries.length}. Currencies: ${withCurrency}/${gameCountries.length}.`
+  `\nFlags: ${withFlag}/${gameCountries.length}. Emblems: ${withEmblem}/${gameCountries.length}. Currencies: ${withCurrency}/${gameCountries.length}. Languages: ${withLanguages}/${gameCountries.length}.`
 );
 const missingEmblem = gameCountries.filter((c) => !c.emblemUrl);
 if (missingEmblem.length) {

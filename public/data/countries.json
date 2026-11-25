@@ -18,6 +18,11 @@
     ],
     "flagEmoji": "🇦🇫",
     "currency": "Afghan afghani",
+    "languages": [
+      "Dari",
+      "Pashto",
+      "Turkmen"
+    ],
     "flagUrl": "data/flags/AF.png",
     "emblemUrl": "data/emblems/AF.png",
     "independent": true,
@@ -43,6 +48,9 @@
     ],
     "flagEmoji": "🇦🇽",
     "currency": "Euro",
+    "languages": [
+      "Swedish"
+    ],
     "flagUrl": "data/flags/AX.png",
     "emblemUrl": null,
     "independent": false,
@@ -68,6 +76,9 @@
     ],
     "flagEmoji": "🇦🇱",
     "currency": "Albanian lek",
+    "languages": [
+      "Albanian"
+    ],
     "flagUrl": "data/flags/AL.png",
     "emblemUrl": "data/emblems/AL.png",
     "independent": true,
@@ -93,6 +104,9 @@
     ],
     "flagEmoji": "🇩🇿",
     "currency": "Algerian dinar",
+    "languages": [
+      "Arabic"
+    ],
     "flagUrl": "data/flags/DZ.png",
     "emblemUrl": "data/emblems/DZ.png",
     "independent": true,
@@ -118,6 +132,10 @@
     ],
     "flagEmoji": "🇦🇸",
     "currency": "United States dollar",
+    "languages": [
+      "English",
+      "Samoan"
+    ],
     "flagUrl": "data/flags/AS.png",
     "emblemUrl": "data/emblems/AS.png",
     "independent": false,
@@ -143,6 +161,9 @@
     ],
     "flagEmoji": "🇦🇩",
     "currency": "Euro",
+    "languages": [
+      "Catalan"
+    ],
     "flagUrl": "data/flags/AD.png",
     "emblemUrl": "data/emblems/AD.png",
     "independent": true,
@@ -168,6 +189,9 @@
     ],
     "flagEmoji": "🇦🇴",
     "currency": "Angolan kwanza",
+    "languages": [
+      "Portuguese"
+    ],
     "flagUrl": "data/flags/AO.png",
     "emblemUrl": "data/emblems/AO.png",
     "independent": true,
@@ -193,6 +217,9 @@
     ],
     "flagEmoji": "🇦🇮",
     "currency": "Eastern Caribbean dollar",
+    "languages": [
+      "English"
+    ],
     "flagUrl": "data/flags/AI.png",
     "emblemUrl": "data/emblems/AI.png",
     "independent": false,
@@ -218,6 +245,9 @@
     ],
     "flagEmoji": "🇦🇬",
     "currency": "Eastern Caribbean dollar",
+    "languages": [
+      "English"
+    ],
     "flagUrl": "data/flags/AG.png",
     "emblemUrl": "data/emblems/AG.png",
     "independent": true,
@@ -243,6 +273,10 @@
     ],
     "flagEmoji": "🇦🇷",
     "currency": "Argentine peso",
+    "languages": [
+      "Guaraní",
+      "Spanish"
+    ],
     "flagUrl": "data/flags/AR.png",
     "emblemUrl": "data/emblems/AR.png",
     "independent": true,
@@ -268,6 +302,9 @@
     ],
     "flagEmoji": "🇦🇲",
     "currency": "Armenian dram",
+    "languages": [
+      "Armenian"
+    ],
     "flagUrl": "data/flags/AM.png",
     "emblemUrl": "data/emblems/AM.png",
     "independent": true,
@@ -293,6 +330,10 @@
     ],
     "flagEmoji": "🇦🇼",
     "currency": "Aruban florin",
+    "languages": [
+      "Dutch",
+      "Papiamento"
+    ],
     "flagUrl": "data/flags/AW.png",
     "emblemUrl": "data/emblems/AW.png",
     "independent": false,
@@ -318,6 +359,9 @@
     ],
     "flagEmoji": "🇦🇺",
     "currency": "Australian dollar",
+    "languages": [
+      "English"
+    ],
     "flagUrl": "data/flags/AU.png",
     "emblemUrl": "data/emblems/AU.png",
     "independent": true,
@@ -343,6 +387,9 @@
     ],
     "flagEmoji": "🇦🇹",
     "currency": "Euro",
+    "languages": [
+      "German"
+    ],
     "flagUrl": "data/flags/AT.png",
     "emblemUrl": "data/emblems/AT.png",
     "independent": true,
@@ -368,6 +415,10 @@
     ],
     "flagEmoji": "🇦🇿",
     "currency": "Azerbaijani manat",
+    "languages": [
+      "Azerbaijani",
+      "Russian"
+    ],
     "flagUrl": "data/flags/AZ.png",
     "emblemUrl": "data/emblems/AZ.png",
     "independent": true,
@@ -393,6 +444,9 @@
     ],
     "flagEmoji": "🇧🇸",
     "currency": "Bahamian dollar",
+    "languages": [
+      "English"
+    ],
     "flagUrl": "data/flags/BS.png",
     "emblemUrl": "data/emblems/BS.png",
     "independent": true,
@@ -418,6 +472,9 @@
     ],
     "flagEmoji": "🇧🇭",
     "currency": "Bahraini dinar",
+    "languages": [
+      "Arabic"
+    ],
     "flagUrl": "data/flags/BH.png",
     "emblemUrl": "data/emblems/BH.png",
     "independent": true,
@@ -443,6 +500,9 @@
     ],
     "flagEmoji": "🇧🇩",
     "currency": "Bangladeshi taka",
+    "languages": [
+      "Bengali"
+    ],
     "flagUrl": "data/flags/BD.png",
     "emblemUrl": "data/emblems/BD.png",
     "independent": true,
@@ -468,6 +528,9 @@
     ],
     "flagEmoji": "🇧🇧",
     "currency": "Barbadian dollar",
+    "languages": [
+      "English"
+    ],
     "flagUrl": "data/flags/BB.png",
     "emblemUrl": "data/emblems/BB.png",
     "independent": true,
@@ -493,6 +556,10 @@
     ],
     "flagEmoji": "🇧🇾",
     "currency": "Belarusian ruble",
+    "languages": [
+      "Belarusian",
+      "Russian"
+    ],
     "flagUrl": "data/flags/BY.png",
     "emblemUrl": "data/emblems/BY.png",
     "independent": true,
@@ -518,6 +585,11 @@
     ],
     "flagEmoji": "🇧🇪",
     "currency": "Euro",
+    "languages": [
+      "Dutch",
+      "French",
+      "German"
+    ],
     "flagUrl": "data/flags/BE.png",
     "emblemUrl": "data/emblems/BE.png",
     "independent": true,
@@ -543,6 +615,11 @@
     ],
     "flagEmoji": "🇧🇿",
     "currency": "Belize dollar",
+    "languages": [
+      "Belizean Creole",
+      "English",
+      "Spanish"
+    ],
     "flagUrl": "data/flags/BZ.png",
     "emblemUrl": "data/emblems/BZ.png",
     "independent": true,
@@ -568,6 +645,9 @@
     ],
     "flagEmoji": "🇧🇯",
     "currency": "West African CFA franc",
+    "languages": [
+      "French"
+    ],
     "flagUrl": "data/flags/BJ.png",
     "emblemUrl": "data/emblems/BJ.png",
     "independent": true,
@@ -593,6 +673,9 @@
     ],
     "flagEmoji": "🇧🇲",
     "currency": "Bermudian dollar",
+    "languages": [
+      "English"
+    ],
     "flagUrl": "data/flags/BM.png",
     "emblemUrl": "data/emblems/BM.png",
     "independent": false,
@@ -618,6 +701,9 @@
     ],
     "flagEmoji": "🇧🇹",
     "currency": "Bhutanese ngultrum",
+    "languages": [
+      "Dzongkha"
+    ],
     "flagUrl": "data/flags/BT.png",
     "emblemUrl": "data/emblems/BT.png",
     "independent": true,
@@ -643,6 +729,12 @@
     ],
     "flagEmoji": "🇧🇴",
     "currency": "Bolivian boliviano",
+    "languages": [
+      "Aymara",
+      "Guaraní",
+      "Quechua",
+      "Spanish"
+    ],
     "flagUrl": "data/flags/BO.png",
     "emblemUrl": "data/emblems/BO.png",
     "independent": true,
@@ -668,6 +760,11 @@
     ],
     "flagEmoji": "🇧🇦",
     "currency": "Bosnia and Herzegovina convertible mark",
+    "languages": [
+      "Bosnian",
+      "Croatian",
+      "Serbian"
+    ],
     "flagUrl": "data/flags/BA.png",
     "emblemUrl": "data/emblems/BA.png",
     "independent": true,
@@ -693,6 +790,10 @@
     ],
     "flagEmoji": "🇧🇼",
     "currency": "Botswana pula",
+    "languages": [
+      "English",
+      "Tswana"
+    ],
     "flagUrl": "data/flags/BW.png",
     "emblemUrl": "data/emblems/BW.png",
     "independent": true,
@@ -718,6 +819,9 @@
     ],
     "flagEmoji": "🇧🇷",
     "currency": "Brazilian real",
+    "languages": [
+      "Portuguese"
+    ],
     "flagUrl": "data/flags/BR.png",
     "emblemUrl": "data/emblems/BR.png",
     "independent": true,
@@ -743,6 +847,9 @@
     ],
     "flagEmoji": "🇮🇴",
     "currency": "United States dollar",
+    "languages": [
+      "English"
+    ],
     "flagUrl": "data/flags/IO.png",
     "emblemUrl": "data/emblems/IO.png",
     "independent": false,
@@ -768,6 +875,9 @@
     ],
     "flagEmoji": "🇻🇬",
     "currency": "United States dollar",
+    "languages": [
+      "English"
+    ],
     "flagUrl": "data/flags/VG.png",
     "emblemUrl": null,
     "independent": false,
@@ -793,6 +903,9 @@
     ],
     "flagEmoji": "🇧🇳",
     "currency": "Brunei dollar",
+    "languages": [
+      "Malay"
+    ],
     "flagUrl": "data/flags/BN.png",
     "emblemUrl": "data/emblems/BN.png",
     "independent": true,
@@ -818,6 +931,9 @@
     ],
     "flagEmoji": "🇧🇬",
     "currency": "Bulgarian lev",
+    "languages": [
+      "Bulgarian"
+    ],
     "flagUrl": "data/flags/BG.png",
     "emblemUrl": "data/emblems/BG.png",
     "independent": true,
@@ -843,6 +959,9 @@
     ],
     "flagEmoji": "🇧🇫",
     "currency": "West African CFA franc",
+    "languages": [
+      "French"
+    ],
     "flagUrl": "data/flags/BF.png",
     "emblemUrl": "data/emblems/BF.png",
     "independent": true,
@@ -868,6 +987,10 @@
     ],
     "flagEmoji": "🇧🇮",
     "currency": "Burundian franc",
+    "languages": [
+      "French",
+      "Kirundi"
+    ],
     "flagUrl": "data/flags/BI.png",
     "emblemUrl": "data/emblems/BI.png",
     "independent": true,
@@ -893,6 +1016,9 @@
     ],
     "flagEmoji": "🇰🇭",
     "currency": "Cambodian riel",
+    "languages": [
+      "Khmer"
+    ],
     "flagUrl": "data/flags/KH.png",
     "emblemUrl": "data/emblems/KH.png",
     "independent": true,
@@ -918,6 +1044,10 @@
     ],
     "flagEmoji": "🇨🇲",
     "currency": "Central African CFA franc",
+    "languages": [
+      "English",
+      "French"
+    ],
     "flagUrl": "data/flags/CM.png",
     "emblemUrl": "data/emblems/CM.png",
     "independent": true,
@@ -943,6 +1073,10 @@
     ],
     "flagEmoji": "🇨🇦",
     "currency": "Canadian dollar",
+    "languages": [
+      "English",
+      "French"
+    ],
     "flagUrl": "data/flags/CA.png",
     "emblemUrl": "data/emblems/CA.png",
     "independent": true,
@@ -968,6 +1102,9 @@
     ],
     "flagEmoji": "🇨🇻",
     "currency": "Cape Verdean escudo",
+    "languages": [
+      "Portuguese"
+    ],
     "flagUrl": "data/flags/CV.png",
     "emblemUrl": "data/emblems/CV.png",
     "independent": true,
@@ -993,6 +1130,9 @@
     ],
     "flagEmoji": "🇰🇾",
     "currency": "Cayman Islands dollar",
+    "languages": [
+      "English"
+    ],
     "flagUrl": "data/flags/KY.png",
     "emblemUrl": null,
     "independent": false,
@@ -1018,6 +1158,10 @@
     ],
     "flagEmoji": "🇨🇫",
     "currency": "Central African CFA franc",
+    "languages": [
+      "French",
+      "Sango"
+    ],
     "flagUrl": "data/flags/CF.png",
     "emblemUrl": null,
     "independent": true,
@@ -1043,6 +1187,10 @@
     ],
     "flagEmoji": "🇹🇩",
     "currency": "Central African CFA franc",
+    "languages": [
+      "Arabic",
+      "French"
+    ],
     "flagUrl": "data/flags/TD.png",
     "emblemUrl": "data/emblems/TD.png",
     "independent": true,
@@ -1068,6 +1216,9 @@
     ],
     "flagEmoji": "🇨🇱",
     "currency": "Chilean peso",
+    "languages": [
+      "Spanish"
+    ],
     "flagUrl": "data/flags/CL.png",
     "emblemUrl": "data/emblems/CL.png",
     "independent": true,
@@ -1093,6 +1244,9 @@
     ],
     "flagEmoji": "🇨🇳",
     "currency": "Chinese yuan",
+    "languages": [
+      "Chinese"
+    ],
     "flagUrl": "data/flags/CN.png",
     "emblemUrl": "data/emblems/CN.png",
     "independent": true,
@@ -1118,6 +1272,9 @@
     ],
     "flagEmoji": "🇨🇴",
     "currency": "Colombian peso",
+    "languages": [
+      "Spanish"
+    ],
     "flagUrl": "data/flags/CO.png",
     "emblemUrl": "data/emblems/CO.png",
     "independent": true,
@@ -1143,6 +1300,11 @@
     ],
     "flagEmoji": "🇰🇲",
     "currency": "Comorian franc",
+    "languages": [
+      "Arabic",
+      "Comorian",
+      "French"
+    ],
     "flagUrl": "data/flags/KM.png",
     "emblemUrl": "data/emblems/KM.png",
     "independent": true,
@@ -1168,6 +1330,10 @@
     ],
     "flagEmoji": "🇨🇰",
     "currency": "Cook Islands dollar",
+    "languages": [
+      "Cook Islands Māori",
+      "English"
+    ],
     "flagUrl": "data/flags/CK.png",
     "emblemUrl": "data/emblems/CK.png",
     "independent": false,
@@ -1193,6 +1359,9 @@
     ],
     "flagEmoji": "🇨🇷",
     "currency": "Costa Rican colón",
+    "languages": [
+      "Spanish"
+    ],
     "flagUrl": "data/flags/CR.png",
     "emblemUrl": "data/emblems/CR.png",
     "independent": true,
@@ -1218,6 +1387,9 @@
     ],
     "flagEmoji": "🇭🇷",
     "currency": "Euro",
+    "languages": [
+      "Croatian"
+    ],
     "flagUrl": "data/flags/HR.png",
     "emblemUrl": "data/emblems/HR.png",
     "independent": true,
@@ -1243,6 +1415,9 @@
     ],
     "flagEmoji": "🇨🇺",
     "currency": "Cuban convertible peso",
+    "languages": [
+      "Spanish"
+    ],
     "flagUrl": "data/flags/CU.png",
     "emblemUrl": null,
     "independent": true,
@@ -1268,6 +1443,11 @@
     ],
     "flagEmoji": "🇨🇼",
     "currency": "Netherlands Antillean guilder",
+    "languages": [
+      "Dutch",
+      "English",
+      "Papiamento"
+    ],
     "flagUrl": "data/flags/CW.png",
     "emblemUrl": "data/emblems/CW.png",
     "independent": false,
@@ -1293,6 +1473,10 @@
     ],
     "flagEmoji": "🇨🇾",
     "currency": "Euro",
+    "languages": [
+      "Greek",
+      "Turkish"
+    ],
     "flagUrl": "data/flags/CY.png",
     "emblemUrl": "data/emblems/CY.png",
     "independent": true,
@@ -1318,6 +1502,10 @@
     ],
     "flagEmoji": "🇨🇿",
     "currency": "Czech koruna",
+    "languages": [
+      "Czech",
+      "Slovak"
+    ],
     "flagUrl": "data/flags/CZ.png",
     "emblemUrl": "data/emblems/CZ.png",
     "independent": true,
@@ -1343,6 +1531,9 @@
     ],
     "flagEmoji": "🇩🇰",
     "currency": "Danish krone",
+    "languages": [
+      "Danish"
+    ],
     "flagUrl": "data/flags/DK.png",
     "emblemUrl": "data/emblems/DK.png",
     "independent": true,
@@ -1368,6 +1559,10 @@
     ],
     "flagEmoji": "🇩🇯",
     "currency": "Djiboutian franc",
+    "languages": [
+      "Arabic",
+      "French"
+    ],
     "flagUrl": "data/flags/DJ.png",
     "emblemUrl": "data/emblems/DJ.png",
     "independent": true,
@@ -1393,6 +1588,9 @@
     ],
     "flagEmoji": "🇩🇲",
     "currency": "Eastern Caribbean dollar",
+    "languages": [
+      "English"
+    ],
     "flagUrl": "data/flags/DM.png",
     "emblemUrl": "data/emblems/DM.png",
     "independent": true,
@@ -1418,6 +1616,9 @@
     ],
     "flagEmoji": "🇩🇴",
     "currency": "Dominican peso",
+    "languages": [
+      "Spanish"
+    ],
     "flagUrl": "data/flags/DO.png",
     "emblemUrl": "data/emblems/DO.png",
     "independent": true,
@@ -1443,6 +1644,13 @@
     ],
     "flagEmoji": "🇨🇩",
     "currency": "Congolese franc",
+    "languages": [
+      "French",
+      "Kikongo",
+      "Lingala",
+      "Swahili",
+      "Tshiluba"
+    ],
     "flagUrl": "data/flags/CD.png",
     "emblemUrl": null,
     "independent": true,
@@ -1468,6 +1676,9 @@
     ],
     "flagEmoji": "🇪🇨",
     "currency": "United States dollar",
+    "languages": [
+      "Spanish"
+    ],
     "flagUrl": "data/flags/EC.png",
     "emblemUrl": "data/emblems/EC.png",
     "independent": true,
@@ -1493,6 +1704,9 @@
     ],
     "flagEmoji": "🇪🇬",
     "currency": "Egyptian pound",
+    "languages": [
+      "Arabic"
+    ],
     "flagUrl": "data/flags/EG.png",
     "emblemUrl": "data/emblems/EG.png",
     "independent": true,
@@ -1518,6 +1732,9 @@
     ],
     "flagEmoji": "🇸🇻",
     "currency": "United States dollar",
+    "languages": [
+      "Spanish"
+    ],
     "flagUrl": "data/flags/SV.png",
     "emblemUrl": "data/emblems/SV.png",
     "independent": true,
@@ -1543,6 +1760,11 @@
     ],
     "flagEmoji": "🇬🇶",
     "currency": "Central African CFA franc",
+    "languages": [
+      "French",
+      "Portuguese",
+      "Spanish"
+    ],
     "flagUrl": "data/flags/GQ.png",
     "emblemUrl": "data/emblems/GQ.png",
     "independent": true,
@@ -1568,6 +1790,11 @@
     ],
     "flagEmoji": "🇪🇷",
     "currency": "Eritrean nakfa",
+    "languages": [
+      "Arabic",
+      "English",
+      "Tigrinya"
+    ],
     "flagUrl": "data/flags/ER.png",
     "emblemUrl": "data/emblems/ER.png",
     "independent": true,
@@ -1593,6 +1820,9 @@
     ],
     "flagEmoji": "🇪🇪",
     "currency": "Euro",
+    "languages": [
+      "Estonian"
+    ],
     "flagUrl": "data/flags/EE.png",
     "emblemUrl": "data/emblems/EE.png",
     "independent": true,
@@ -1618,6 +1848,10 @@
     ],
     "flagEmoji": "🇸🇿",
     "currency": "Swazi lilangeni",
+    "languages": [
+      "English",
+      "Swazi"
+    ],
     "flagUrl": "data/flags/SZ.png",
     "emblemUrl": "data/emblems/SZ.png",
     "independent": true,
@@ -1643,6 +1877,9 @@
     ],
     "flagEmoji": "🇪🇹",
     "currency": "Ethiopian birr",
+    "languages": [
+      "Amharic"
+    ],
     "flagUrl": "data/flags/ET.png",
     "emblemUrl": "data/emblems/ET.png",
     "independent": true,
@@ -1668,6 +1905,9 @@
     ],
     "flagEmoji": "🇫🇰",
     "currency": "Falkland Islands pound",
+    "languages": [
+      "English"
+    ],
     "flagUrl": "data/flags/FK.png",
     "emblemUrl": null,
     "independent": false,
@@ -1693,6 +1933,10 @@
     ],
     "flagEmoji": "🇫🇴",
     "currency": "Danish krone",
+    "languages": [
+      "Danish",
+      "Faroese"
+    ],
     "flagUrl": "data/flags/FO.png",
     "emblemUrl": "data/emblems/FO.png",
     "independent": false,
@@ -1718,6 +1962,11 @@
     ],
     "flagEmoji": "🇫🇯",
     "currency": "Fijian dollar",
+    "languages": [
+      "English",
+      "Fiji Hindi",
+      "Fijian"
+    ],
     "flagUrl": "data/flags/FJ.png",
     "emblemUrl": "data/emblems/FJ.png",
     "independent": true,
@@ -1743,6 +1992,10 @@
     ],
     "flagEmoji": "🇫🇮",
     "currency": "Euro",
+    "languages": [
+      "Finnish",
+      "Swedish"
+    ],
     "flagUrl": "data/flags/FI.png",
     "emblemUrl": "data/emblems/FI.png",
     "independent": true,
@@ -1768,6 +2021,9 @@
     ],
     "flagEmoji": "🇫🇷",
     "currency": "Euro",
+    "languages": [
+      "French"
+    ],
     "flagUrl": "data/flags/FR.png",
     "emblemUrl": "data/emblems/FR.png",
     "independent": true,
@@ -1793,6 +2049,9 @@
     ],
     "flagEmoji": "🇵🇫",
     "currency": "CFP franc",
+    "languages": [
+      "French"
+    ],
     "flagUrl": "data/flags/PF.png",
     "emblemUrl": "data/emblems/PF.png",
     "independent": false,
@@ -1818,6 +2077,9 @@
     ],
     "flagEmoji": "🇬🇦",
     "currency": "Central African CFA franc",
+    "languages": [
+      "French"
+    ],
     "flagUrl": "data/flags/GA.png",
     "emblemUrl": "data/emblems/GA.png",
     "independent": true,
@@ -1843,6 +2105,9 @@
     ],
     "flagEmoji": "🇬🇲",
     "currency": "dalasi",
+    "languages": [
+      "English"
+    ],
     "flagUrl": "data/flags/GM.png",
     "emblemUrl": null,
     "independent": true,
@@ -1868,6 +2133,9 @@
     ],
     "flagEmoji": "🇬🇪",
     "currency": "lari",
+    "languages": [
+      "Georgian"
+    ],
     "flagUrl": "data/flags/GE.png",
     "emblemUrl": "data/emblems/GE.png",
     "independent": true,
@@ -1893,6 +2161,9 @@
     ],
     "flagEmoji": "🇩🇪",
     "currency": "Euro",
+    "languages": [
+      "German"
+    ],
     "flagUrl": "data/flags/DE.png",
     "emblemUrl": "data/emblems/DE.png",
     "independent": true,
@@ -1918,6 +2189,9 @@
     ],
     "flagEmoji": "🇬🇭",
     "currency": "Ghanaian cedi",
+    "languages": [
+      "English"
+    ],
     "flagUrl": "data/flags/GH.png",
     "emblemUrl": "data/emblems/GH.png",
     "independent": true,
@@ -1943,6 +2217,9 @@
     ],
     "flagEmoji": "🇬🇷",
     "currency": "Euro",
+    "languages": [
+      "Greek"
+    ],
     "flagUrl": "data/flags/GR.png",
     "emblemUrl": "data/emblems/GR.png",
     "independent": true,
@@ -1968,6 +2245,9 @@
     ],
     "flagEmoji": "🇬🇱",
     "currency": "krone",
+    "languages": [
+      "Greenlandic"
+    ],
     "flagUrl": "data/flags/GL.png",
     "emblemUrl": "data/emblems/GL.png",
     "independent": false,
@@ -1993,6 +2273,9 @@
     ],
     "flagEmoji": "🇬🇩",
     "currency": "Eastern Caribbean dollar",
+    "languages": [
+      "English"
+    ],
     "flagUrl": "data/flags/GD.png",
     "emblemUrl": "data/emblems/GD.png",
     "independent": true,
@@ -2018,6 +2301,11 @@
     ],
     "flagEmoji": "🇬🇺",
     "currency": "United States dollar",
+    "languages": [
+      "Chamorro",
+      "English",
+      "Spanish"
+    ],
     "flagUrl": "data/flags/GU.png",
     "emblemUrl": "data/emblems/GU.png",
     "independent": false,
@@ -2043,6 +2331,9 @@
     ],
     "flagEmoji": "🇬🇹",
     "currency": "Guatemalan quetzal",
+    "languages": [
+      "Spanish"
+    ],
     "flagUrl": "data/flags/GT.png",
     "emblemUrl": "data/emblems/GT.png",
     "independent": true,
@@ -2068,6 +2359,11 @@
     ],
     "flagEmoji": "🇬🇬",
     "currency": "British pound",
+    "languages": [
+      "English",
+      "French",
+      "Guernésiais"
+    ],
     "flagUrl": "data/flags/GG.png",
     "emblemUrl": "data/emblems/GG.png",
     "independent": false,
@@ -2093,6 +2389,9 @@
     ],
     "flagEmoji": "🇬🇳",
     "currency": "Guinean franc",
+    "languages": [
+      "French"
+    ],
     "flagUrl": "data/flags/GN.png",
     "emblemUrl": "data/emblems/GN.png",
     "independent": true,
@@ -2118,6 +2417,10 @@
     ],
     "flagEmoji": "🇬🇼",
     "currency": "West African CFA franc",
+    "languages": [
+      "Portuguese",
+      "Upper Guinea Creole"
+    ],
     "flagUrl": "data/flags/GW.png",
     "emblemUrl": "data/emblems/GW.png",
     "independent": true,
@@ -2143,6 +2446,9 @@
     ],
     "flagEmoji": "🇬🇾",
     "currency": "Guyanese dollar",
+    "languages": [
+      "English"
+    ],
     "flagUrl": "data/flags/GY.png",
     "emblemUrl": "data/emblems/GY.png",
     "independent": true,
@@ -2168,6 +2474,10 @@
     ],
     "flagEmoji": "🇭🇹",
     "currency": "Haitian gourde",
+    "languages": [
+      "French",
+      "Haitian Creole"
+    ],
     "flagUrl": "data/flags/HT.png",
     "emblemUrl": "data/emblems/HT.png",
     "independent": true,
@@ -2193,6 +2503,9 @@
     ],
     "flagEmoji": "🇭🇳",
     "currency": "Honduran lempira",
+    "languages": [
+      "Spanish"
+    ],
     "flagUrl": "data/flags/HN.png",
     "emblemUrl": "data/emblems/HN.png",
     "independent": true,
@@ -2218,6 +2531,10 @@
     ],
     "flagEmoji": "🇭🇰",
     "currency": "Hong Kong dollar",
+    "languages": [
+      "Chinese",
+      "English"
+    ],
     "flagUrl": "data/flags/HK.png",
     "emblemUrl": "data/emblems/HK.png",
     "independent": false,
@@ -2243,6 +2560,9 @@
     ],
     "flagEmoji": "🇭🇺",
     "currency": "Hungarian forint",
+    "languages": [
+      "Hungarian"
+    ],
     "flagUrl": "data/flags/HU.png",
     "emblemUrl": "data/emblems/HU.png",
     "independent": true,
@@ -2268,6 +2588,9 @@
     ],
     "flagEmoji": "🇮🇸",
     "currency": "Icelandic króna",
+    "languages": [
+      "Icelandic"
+    ],
     "flagUrl": "data/flags/IS.png",
     "emblemUrl": "data/emblems/IS.png",
     "independent": true,
@@ -2293,6 +2616,11 @@
     ],
     "flagEmoji": "🇮🇳",
     "currency": "Indian rupee",
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil"
+    ],
     "flagUrl": "data/flags/IN.png",
     "emblemUrl": "data/emblems/IN.png",
     "independent": true,
@@ -2318,6 +2646,9 @@
     ],
     "flagEmoji": "🇮🇩",
     "currency": "Indonesian rupiah",
+    "languages": [
+      "Indonesian"
+    ],
     "flagUrl": "data/flags/ID.png",
     "emblemUrl": "data/emblems/ID.png",
     "independent": true,
@@ -2343,6 +2674,9 @@
     ],
     "flagEmoji": "🇮🇷",
     "currency": "Iranian rial",
+    "languages": [
+      "Persian"
+    ],
     "flagUrl": "data/flags/IR.png",
     "emblemUrl": null,
     "independent": true,
@@ -2368,6 +2702,11 @@
     ],
     "flagEmoji": "🇮🇶",
     "currency": "Iraqi dinar",
+    "languages": [
+      "Arabic",
+      "Aramaic",
+      "Sorani"
+    ],
     "flagUrl": "data/flags/IQ.png",
     "emblemUrl": "data/emblems/IQ.png",
     "independent": true,
@@ -2393,6 +2732,10 @@
     ],
     "flagEmoji": "🇮🇪",
     "currency": "Euro",
+    "languages": [
+      "English",
+      "Irish"
+    ],
     "flagUrl": "data/flags/IE.png",
     "emblemUrl": "data/emblems/IE.png",
     "independent": true,
@@ -2418,6 +2761,10 @@
     ],
     "flagEmoji": "🇮🇲",
     "currency": "British pound",
+    "languages": [
+      "English",
+      "Manx"
+    ],
     "flagUrl": "data/flags/IM.png",
     "emblemUrl": null,
     "independent": false,
@@ -2443,6 +2790,10 @@
     ],
     "flagEmoji": "🇮🇱",
     "currency": "Israeli new shekel",
+    "languages": [
+      "Arabic",
+      "Hebrew"
+    ],
     "flagUrl": "data/flags/IL.png",
     "emblemUrl": "data/emblems/IL.png",
     "independent": true,
@@ -2468,6 +2819,9 @@
     ],
     "flagEmoji": "🇮🇹",
     "currency": "Euro",
+    "languages": [
+      "Italian"
+    ],
     "flagUrl": "data/flags/IT.png",
     "emblemUrl": "data/emblems/IT.png",
     "independent": true,
@@ -2493,6 +2847,9 @@
     ],
     "flagEmoji": "🇨🇮",
     "currency": "West African CFA franc",
+    "languages": [
+      "French"
+    ],
     "flagUrl": "data/flags/CI.png",
     "emblemUrl": "data/emblems/CI.png",
     "independent": true,
@@ -2518,6 +2875,10 @@
     ],
     "flagEmoji": "🇯🇲",
     "currency": "Jamaican dollar",
+    "languages": [
+      "English",
+      "Jamaican Patois"
+    ],
     "flagUrl": "data/flags/JM.png",
     "emblemUrl": "data/emblems/JM.png",
     "independent": true,
@@ -2543,6 +2904,9 @@
     ],
     "flagEmoji": "🇯🇵",
     "currency": "Japanese yen",
+    "languages": [
+      "Japanese"
+    ],
     "flagUrl": "data/flags/JP.png",
     "emblemUrl": "data/emblems/JP.png",
     "independent": true,
@@ -2568,6 +2932,11 @@
     ],
     "flagEmoji": "🇯🇪",
     "currency": "British pound",
+    "languages": [
+      "English",
+      "French",
+      "Jèrriais"
+    ],
     "flagUrl": "data/flags/JE.png",
     "emblemUrl": "data/emblems/JE.png",
     "independent": false,
@@ -2593,6 +2962,9 @@
     ],
     "flagEmoji": "🇯🇴",
     "currency": "Jordanian dinar",
+    "languages": [
+      "Arabic"
+    ],
     "flagUrl": "data/flags/JO.png",
     "emblemUrl": "data/emblems/JO.png",
     "independent": true,
@@ -2618,6 +2990,10 @@
     ],
     "flagEmoji": "🇰🇿",
     "currency": "Kazakhstani tenge",
+    "languages": [
+      "Kazakh",
+      "Russian"
+    ],
     "flagUrl": "data/flags/KZ.png",
     "emblemUrl": "data/emblems/KZ.png",
     "independent": true,
@@ -2643,6 +3019,10 @@
     ],
     "flagEmoji": "🇰🇪",
     "currency": "Kenyan shilling",
+    "languages": [
+      "English",
+      "Swahili"
+    ],
     "flagUrl": "data/flags/KE.png",
     "emblemUrl": "data/emblems/KE.png",
     "independent": true,
@@ -2668,6 +3048,10 @@
     ],
     "flagEmoji": "🇰🇮",
     "currency": "Australian dollar",
+    "languages": [
+      "English",
+      "Gilbertese"
+    ],
     "flagUrl": "data/flags/KI.png",
     "emblemUrl": "data/emblems/KI.png",
     "independent": true,
@@ -2693,6 +3077,10 @@
     ],
     "flagEmoji": "🇽🇰",
     "currency": "Euro",
+    "languages": [
+      "Albanian",
+      "Serbian"
+    ],
     "flagUrl": "data/flags/XK.png",
     "emblemUrl": "data/emblems/XK.png",
     "independent": null,
@@ -2718,6 +3106,9 @@
     ],
     "flagEmoji": "🇰🇼",
     "currency": "Kuwaiti dinar",
+    "languages": [
+      "Arabic"
+    ],
     "flagUrl": "data/flags/KW.png",
     "emblemUrl": "data/emblems/KW.png",
     "independent": true,
@@ -2743,6 +3134,10 @@
     ],
     "flagEmoji": "🇰🇬",
     "currency": "Kyrgyzstani som",
+    "languages": [
+      "Kyrgyz",
+      "Russian"
+    ],
     "flagUrl": "data/flags/KG.png",
     "emblemUrl": "data/emblems/KG.png",
     "independent": true,
@@ -2768,6 +3163,9 @@
     ],
     "flagEmoji": "🇱🇦",
     "currency": "Lao kip",
+    "languages": [
+      "Lao"
+    ],
     "flagUrl": "data/flags/LA.png",
     "emblemUrl": null,
     "independent": true,
@@ -2793,6 +3191,9 @@
     ],
     "flagEmoji": "🇱🇻",
     "currency": "Euro",
+    "languages": [
+      "Latvian"
+    ],
     "flagUrl": "data/flags/LV.png",
     "emblemUrl": "data/emblems/LV.png",
     "independent": true,
@@ -2818,6 +3219,10 @@
     ],
     "flagEmoji": "🇱🇧",
     "currency": "Lebanese pound",
+    "languages": [
+      "Arabic",
+      "French"
+    ],
     "flagUrl": "data/flags/LB.png",
     "emblemUrl": "data/emblems/LB.png",
     "independent": true,
@@ -2843,6 +3248,10 @@
     ],
     "flagEmoji": "🇱🇸",
     "currency": "Lesotho loti",
+    "languages": [
+      "English",
+      "Sotho"
+    ],
     "flagUrl": "data/flags/LS.png",
     "emblemUrl": "data/emblems/LS.png",
     "independent": true,
@@ -2868,6 +3277,9 @@
     ],
     "flagEmoji": "🇱🇷",
     "currency": "Liberian dollar",
+    "languages": [
+      "English"
+    ],
     "flagUrl": "data/flags/LR.png",
     "emblemUrl": "data/emblems/LR.png",
     "independent": true,
@@ -2893,6 +3305,9 @@
     ],
     "flagEmoji": "🇱🇾",
     "currency": "Libyan dinar",
+    "languages": [
+      "Arabic"
+    ],
     "flagUrl": "data/flags/LY.png",
     "emblemUrl": "data/emblems/LY.png",
     "independent": true,
@@ -2918,6 +3333,9 @@
     ],
     "flagEmoji": "🇱🇮",
     "currency": "Swiss franc",
+    "languages": [
+      "German"
+    ],
     "flagUrl": "data/flags/LI.png",
     "emblemUrl": "data/emblems/LI.png",
     "independent": true,
@@ -2943,6 +3361,9 @@
     ],
     "flagEmoji": "🇱🇹",
     "currency": "Euro",
+    "languages": [
+      "Lithuanian"
+    ],
     "flagUrl": "data/flags/LT.png",
     "emblemUrl": "data/emblems/LT.png",
     "independent": true,
@@ -2968,6 +3389,11 @@
     ],
     "flagEmoji": "🇱🇺",
     "currency": "Euro",
+    "languages": [
+      "French",
+      "German",
+      "Luxembourgish"
+    ],
     "flagUrl": "data/flags/LU.png",
     "emblemUrl": "data/emblems/LU.png",
     "independent": true,
@@ -2990,6 +3416,10 @@
     "capitalLatLng": null,
     "flagEmoji": "🇲🇴",
     "currency": "Macanese pataca",
+    "languages": [
+      "Chinese",
+      "Portuguese"
+    ],
     "flagUrl": "data/flags/MO.png",
     "emblemUrl": null,
     "independent": false,
@@ -3015,6 +3445,10 @@
     ],
     "flagEmoji": "🇲🇬",
     "currency": "Malagasy ariary",
+    "languages": [
+      "French",
+      "Malagasy"
+    ],
     "flagUrl": "data/flags/MG.png",
     "emblemUrl": "data/emblems/MG.png",
     "independent": true,
@@ -3040,6 +3474,10 @@
     ],
     "flagEmoji": "🇲🇼",
     "currency": "Malawian kwacha",
+    "languages": [
+      "Chewa",
+      "English"
+    ],
     "flagUrl": "data/flags/MW.png",
     "emblemUrl": "data/emblems/MW.png",
     "independent": true,
@@ -3065,6 +3503,10 @@
     ],
     "flagEmoji": "🇲🇾",
     "currency": "Malaysian ringgit",
+    "languages": [
+      "English",
+      "Malay"
+    ],
     "flagUrl": "data/flags/MY.png",
     "emblemUrl": "data/emblems/MY.png",
     "independent": true,
@@ -3090,6 +3532,9 @@
     ],
     "flagEmoji": "🇲🇻",
     "currency": "Maldivian rufiyaa",
+    "languages": [
+      "Maldivian"
+    ],
     "flagUrl": "data/flags/MV.png",
     "emblemUrl": "data/emblems/MV.png",
     "independent": true,
@@ -3115,6 +3560,9 @@
     ],
     "flagEmoji": "🇲🇱",
     "currency": "West African CFA franc",
+    "languages": [
+      "French"
+    ],
     "flagUrl": "data/flags/ML.png",
     "emblemUrl": "data/emblems/ML.png",
     "independent": true,
@@ -3140,6 +3588,10 @@
     ],
     "flagEmoji": "🇲🇹",
     "currency": "Euro",
+    "languages": [
+      "English",
+      "Maltese"
+    ],
     "flagUrl": "data/flags/MT.png",
     "emblemUrl": "data/emblems/MT.png",
     "independent": true,
@@ -3165,6 +3617,10 @@
     ],
     "flagEmoji": "🇲🇭",
     "currency": "United States dollar",
+    "languages": [
+      "English",
+      "Marshallese"
+    ],
     "flagUrl": "data/flags/MH.png",
     "emblemUrl": "data/emblems/MH.png",
     "independent": true,
@@ -3190,6 +3646,9 @@
     ],
     "flagEmoji": "🇲🇷",
     "currency": "Mauritanian ouguiya",
+    "languages": [
+      "Arabic"
+    ],
     "flagUrl": "data/flags/MR.png",
     "emblemUrl": "data/emblems/MR.png",
     "independent": true,
@@ -3215,6 +3674,11 @@
     ],
     "flagEmoji": "🇲🇺",
     "currency": "Mauritian rupee",
+    "languages": [
+      "English",
+      "French",
+      "Mauritian Creole"
+    ],
     "flagUrl": "data/flags/MU.png",
     "emblemUrl": "data/emblems/MU.png",
     "independent": true,
@@ -3240,6 +3704,9 @@
     ],
     "flagEmoji": "🇲🇽",
     "currency": "Mexican peso",
+    "languages": [
+      "Spanish"
+    ],
     "flagUrl": "data/flags/MX.png",
     "emblemUrl": "data/emblems/MX.png",
     "independent": true,
@@ -3265,6 +3732,9 @@
     ],
     "flagEmoji": "🇫🇲",
     "currency": "United States dollar",
+    "languages": [
+      "English"
+    ],
     "flagUrl": "data/flags/FM.png",
     "emblemUrl": null,
     "independent": true,
@@ -3290,6 +3760,9 @@
     ],
     "flagEmoji": "🇲🇩",
     "currency": "Moldovan leu",
+    "languages": [
+      "Romanian"
+    ],
     "flagUrl": "data/flags/MD.png",
     "emblemUrl": null,
     "independent": true,
@@ -3315,6 +3788,9 @@
     ],
     "flagEmoji": "🇲🇨",
     "currency": "Euro",
+    "languages": [
+      "French"
+    ],
     "flagUrl": "data/flags/MC.png",
     "emblemUrl": "data/emblems/MC.png",
     "independent": true,
@@ -3340,6 +3816,9 @@
     ],
     "flagEmoji": "🇲🇳",
     "currency": "Mongolian tögrög",
+    "languages": [
+      "Mongolian"
+    ],
     "flagUrl": "data/flags/MN.png",
     "emblemUrl": "data/emblems/MN.png",
     "independent": true,
@@ -3365,6 +3844,9 @@
     ],
     "flagEmoji": "🇲🇪",
     "currency": "Euro",
+    "languages": [
+      "Montenegrin"
+    ],
     "flagUrl": "data/flags/ME.png",
     "emblemUrl": "data/emblems/ME.png",
     "independent": true,
@@ -3390,6 +3872,9 @@
     ],
     "flagEmoji": "🇲🇸",
     "currency": "Eastern Caribbean dollar",
+    "languages": [
+      "English"
+    ],
     "flagUrl": "data/flags/MS.png",
     "emblemUrl": "data/emblems/MS.png",
     "independent": false,
@@ -3415,6 +3900,10 @@
     ],
     "flagEmoji": "🇲🇦",
     "currency": "Moroccan dirham",
+    "languages": [
+      "Arabic",
+      "Berber"
+    ],
     "flagUrl": "data/flags/MA.png",
     "emblemUrl": "data/emblems/MA.png",
     "independent": true,
@@ -3440,6 +3929,9 @@
     ],
     "flagEmoji": "🇲🇿",
     "currency": "Mozambican metical",
+    "languages": [
+      "Portuguese"
+    ],
     "flagUrl": "data/flags/MZ.png",
     "emblemUrl": "data/emblems/MZ.png",
     "independent": true,
@@ -3465,6 +3957,9 @@
     ],
     "flagEmoji": "🇲🇲",
     "currency": "Burmese kyat",
+    "languages": [
+      "Burmese"
+    ],
     "flagUrl": "data/flags/MM.png",
     "emblemUrl": "data/emblems/MM.png",
     "independent": true,
@@ -3490,6 +3985,17 @@
     ],
     "flagEmoji": "🇳🇦",
     "currency": "Namibian dollar",
+    "languages": [
+      "Afrikaans",
+      "English",
+      "German",
+      "Herero",
+      "Khoekhoe",
+      "Kwangali",
+      "Lozi",
+      "Ndonga",
+      "Tswana"
+    ],
     "flagUrl": "data/flags/NA.png",
     "emblemUrl": "data/emblems/NA.png",
     "independent": true,
@@ -3515,6 +4021,10 @@
     ],
     "flagEmoji": "🇳🇷",
     "currency": "Australian dollar",
+    "languages": [
+      "English",
+      "Nauruan"
+    ],
     "flagUrl": "data/flags/NR.png",
     "emblemUrl": "data/emblems/NR.png",
     "independent": true,
@@ -3540,6 +4050,9 @@
     ],
     "flagEmoji": "🇳🇵",
     "currency": "Nepalese rupee",
+    "languages": [
+      "Nepali"
+    ],
     "flagUrl": "data/flags/NP.png",
     "emblemUrl": "data/emblems/NP.png",
     "independent": true,
@@ -3565,6 +4078,9 @@
     ],
     "flagEmoji": "🇳🇱",
     "currency": "Euro",
+    "languages": [
+      "Dutch"
+    ],
     "flagUrl": "data/flags/NL.png",
     "emblemUrl": "data/emblems/NL.png",
     "independent": true,
@@ -3590,6 +4106,9 @@
     ],
     "flagEmoji": "🇳🇨",
     "currency": "CFP franc",
+    "languages": [
+      "French"
+    ],
     "flagUrl": "data/flags/NC.png",
     "emblemUrl": "data/emblems/NC.png",
     "independent": false,
@@ -3615,6 +4134,11 @@
     ],
     "flagEmoji": "🇳🇿",
     "currency": "New Zealand dollar",
+    "languages": [
+      "English",
+      "Māori",
+      "New Zealand Sign Language"
+    ],
     "flagUrl": "data/flags/NZ.png",
     "emblemUrl": "data/emblems/NZ.png",
     "independent": true,
@@ -3640,6 +4164,9 @@
     ],
     "flagEmoji": "🇳🇮",
     "currency": "Nicaraguan córdoba",
+    "languages": [
+      "Spanish"
+    ],
     "flagUrl": "data/flags/NI.png",
     "emblemUrl": "data/emblems/NI.png",
     "independent": true,
@@ -3665,6 +4192,9 @@
     ],
     "flagEmoji": "🇳🇪",
     "currency": "West African CFA franc",
+    "languages": [
+      "French"
+    ],
     "flagUrl": "data/flags/NE.png",
     "emblemUrl": "data/emblems/NE.png",
     "independent": true,
@@ -3690,6 +4220,9 @@
     ],
     "flagEmoji": "🇳🇬",
     "currency": "Nigerian naira",
+    "languages": [
+      "English"
+    ],
     "flagUrl": "data/flags/NG.png",
     "emblemUrl": "data/emblems/NG.png",
     "independent": true,
@@ -3715,6 +4248,10 @@
     ],
     "flagEmoji": "🇳🇺",
     "currency": "New Zealand dollar",
+    "languages": [
+      "English",
+      "Niuean"
+    ],
     "flagUrl": "data/flags/NU.png",
     "emblemUrl": "data/emblems/NU.png",
     "independent": false,
@@ -3740,6 +4277,10 @@
     ],
     "flagEmoji": "🇳🇫",
     "currency": "Australian dollar",
+    "languages": [
+      "English",
+      "Norfuk"
+    ],
     "flagUrl": "data/flags/NF.png",
     "emblemUrl": "data/emblems/NF.png",
     "independent": false,
@@ -3765,6 +4306,9 @@
     ],
     "flagEmoji": "🇰🇵",
     "currency": "North Korean won",
+    "languages": [
+      "Korean"
+    ],
     "flagUrl": "data/flags/KP.png",
     "emblemUrl": "data/emblems/KP.png",
     "independent": true,
@@ -3790,6 +4334,9 @@
     ],
     "flagEmoji": "🇲🇰",
     "currency": "denar",
+    "languages": [
+      "Macedonian"
+    ],
     "flagUrl": "data/flags/MK.png",
     "emblemUrl": null,
     "independent": true,
@@ -3815,6 +4362,9 @@
     ],
     "flagEmoji": null,
     "currency": "Turkish lira",
+    "languages": [
+      "Turkish"
+    ],
     "flagUrl": null,
     "emblemUrl": null,
     "independent": false,
@@ -3840,6 +4390,11 @@
     ],
     "flagEmoji": "🇲🇵",
     "currency": "United States dollar",
+    "languages": [
+      "Carolinian",
+      "Chamorro",
+      "English"
+    ],
     "flagUrl": "data/flags/MP.png",
     "emblemUrl": null,
     "independent": false,
@@ -3865,6 +4420,11 @@
     ],
     "flagEmoji": "🇳🇴",
     "currency": "Norwegian krone",
+    "languages": [
+      "Norwegian Bokmål",
+      "Norwegian Nynorsk",
+      "Sami"
+    ],
     "flagUrl": "data/flags/NO.png",
     "emblemUrl": "data/emblems/NO.png",
     "independent": true,
@@ -3890,6 +4450,9 @@
     ],
     "flagEmoji": "🇴🇲",
     "currency": "Omani rial",
+    "languages": [
+      "Arabic"
+    ],
     "flagUrl": "data/flags/OM.png",
     "emblemUrl": "data/emblems/OM.png",
     "independent": true,
@@ -3915,6 +4478,10 @@
     ],
     "flagEmoji": "🇵🇰",
     "currency": "Pakistani rupee",
+    "languages": [
+      "English",
+      "Urdu"
+    ],
     "flagUrl": "data/flags/PK.png",
     "emblemUrl": "data/emblems/PK.png",
     "independent": true,
@@ -3940,6 +4507,10 @@
     ],
     "flagEmoji": "🇵🇼",
     "currency": "United States dollar",
+    "languages": [
+      "English",
+      "Palauan"
+    ],
     "flagUrl": "data/flags/PW.png",
     "emblemUrl": "data/emblems/PW.png",
     "independent": true,
@@ -3965,6 +4536,9 @@
     ],
     "flagEmoji": "🇵🇸",
     "currency": "Egyptian pound",
+    "languages": [
+      "Arabic"
+    ],
     "flagUrl": "data/flags/PS.png",
     "emblemUrl": null,
     "independent": false,
@@ -3990,6 +4564,9 @@
     ],
     "flagEmoji": "🇵🇦",
     "currency": "Panamanian balboa",
+    "languages": [
+      "Spanish"
+    ],
     "flagUrl": "data/flags/PA.png",
     "emblemUrl": "data/emblems/PA.png",
     "independent": true,
@@ -4015,6 +4592,11 @@
     ],
     "flagEmoji": "🇵🇬",
     "currency": "Papua New Guinean kina",
+    "languages": [
+      "English",
+      "Hiri Motu",
+      "Tok Pisin"
+    ],
     "flagUrl": "data/flags/PG.png",
     "emblemUrl": "data/emblems/PG.png",
     "independent": true,
@@ -4040,6 +4622,10 @@
     ],
     "flagEmoji": "🇵🇾",
     "currency": "Paraguayan guaraní",
+    "languages": [
+      "Guaraní",
+      "Spanish"
+    ],
     "flagUrl": "data/flags/PY.png",
     "emblemUrl": "data/emblems/PY.png",
     "independent": true,
@@ -4065,6 +4651,11 @@
     ],
     "flagEmoji": "🇵🇪",
     "currency": "Peruvian sol",
+    "languages": [
+      "Aymara",
+      "Quechua",
+      "Spanish"
+    ],
     "flagUrl": "data/flags/PE.png",
     "emblemUrl": "data/emblems/PE.png",
     "independent": true,
@@ -4090,6 +4681,10 @@
     ],
     "flagEmoji": "🇵🇭",
     "currency": "Philippine peso",
+    "languages": [
+      "English",
+      "Filipino"
+    ],
     "flagUrl": "data/flags/PH.png",
     "emblemUrl": "data/emblems/PH.png",
     "independent": true,
@@ -4115,6 +4710,9 @@
     ],
     "flagEmoji": "🇵🇳",
     "currency": "New Zealand dollar",
+    "languages": [
+      "English"
+    ],
     "flagUrl": "data/flags/PN.png",
     "emblemUrl": null,
     "independent": false,
@@ -4140,6 +4738,9 @@
     ],
     "flagEmoji": "🇵🇱",
     "currency": "Polish złoty",
+    "languages": [
+      "Polish"
+    ],
     "flagUrl": "data/flags/PL.png",
     "emblemUrl": "data/emblems/PL.png",
     "independent": true,
@@ -4165,6 +4766,9 @@
     ],
     "flagEmoji": "🇵🇹",
     "currency": "Euro",
+    "languages": [
+      "Portuguese"
+    ],
     "flagUrl": "data/flags/PT.png",
     "emblemUrl": "data/emblems/PT.png",
     "independent": true,
@@ -4190,6 +4794,10 @@
     ],
     "flagEmoji": "🇵🇷",
     "currency": "United States dollar",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
     "flagUrl": "data/flags/PR.png",
     "emblemUrl": "data/emblems/PR.png",
     "independent": false,
@@ -4215,6 +4823,9 @@
     ],
     "flagEmoji": "🇶🇦",
     "currency": "Qatari riyal",
+    "languages": [
+      "Arabic"
+    ],
     "flagUrl": "data/flags/QA.png",
     "emblemUrl": "data/emblems/QA.png",
     "independent": true,
@@ -4240,6 +4851,11 @@
     ],
     "flagEmoji": "🇨🇬",
     "currency": "Central African CFA franc",
+    "languages": [
+      "French",
+      "Kikongo",
+      "Lingala"
+    ],
     "flagUrl": "data/flags/CG.png",
     "emblemUrl": null,
     "independent": true,
@@ -4265,6 +4881,9 @@
     ],
     "flagEmoji": "🇷🇴",
     "currency": "Romanian leu",
+    "languages": [
+      "Romanian"
+    ],
     "flagUrl": "data/flags/RO.png",
     "emblemUrl": "data/emblems/RO.png",
     "independent": true,
@@ -4290,6 +4909,9 @@
     ],
     "flagEmoji": "🇷🇺",
     "currency": "Russian ruble",
+    "languages": [
+      "Russian"
+    ],
     "flagUrl": "data/flags/RU.png",
     "emblemUrl": "data/emblems/RU.png",
     "independent": true,
@@ -4315,6 +4937,11 @@
     ],
     "flagEmoji": "🇷🇼",
     "currency": "Rwandan franc",
+    "languages": [
+      "English",
+      "French",
+      "Kinyarwanda"
+    ],
     "flagUrl": "data/flags/RW.png",
     "emblemUrl": "data/emblems/RW.png",
     "independent": true,
@@ -4340,6 +4967,9 @@
     ],
     "flagEmoji": "🇧🇱",
     "currency": "Euro",
+    "languages": [
+      "French"
+    ],
     "flagUrl": "data/flags/BL.png",
     "emblemUrl": "data/emblems/BL.png",
     "independent": false,
@@ -4365,6 +4995,9 @@
     ],
     "flagEmoji": "🇸🇭",
     "currency": "Pound sterling",
+    "languages": [
+      "English"
+    ],
     "flagUrl": null,
     "emblemUrl": "data/emblems/SH.png",
     "independent": false,
@@ -4390,6 +5023,9 @@
     ],
     "flagEmoji": "🇰🇳",
     "currency": "Eastern Caribbean dollar",
+    "languages": [
+      "English"
+    ],
     "flagUrl": "data/flags/KN.png",
     "emblemUrl": "data/emblems/KN.png",
     "independent": true,
@@ -4415,6 +5051,9 @@
     ],
     "flagEmoji": "🇱🇨",
     "currency": "Eastern Caribbean dollar",
+    "languages": [
+      "English"
+    ],
     "flagUrl": "data/flags/LC.png",
     "emblemUrl": "data/emblems/LC.png",
     "independent": true,
@@ -4440,6 +5079,9 @@
     ],
     "flagEmoji": "🇲🇫",
     "currency": "Euro",
+    "languages": [
+      "French"
+    ],
     "flagUrl": "data/flags/MF.png",
     "emblemUrl": null,
     "independent": false,
@@ -4465,6 +5107,9 @@
     ],
     "flagEmoji": "🇵🇲",
     "currency": "Euro",
+    "languages": [
+      "French"
+    ],
     "flagUrl": "data/flags/PM.png",
     "emblemUrl": "data/emblems/PM.png",
     "independent": false,
@@ -4490,6 +5135,9 @@
     ],
     "flagEmoji": "🇻🇨",
     "currency": "Eastern Caribbean dollar",
+    "languages": [
+      "English"
+    ],
     "flagUrl": "data/flags/VC.png",
     "emblemUrl": "data/emblems/VC.png",
     "independent": true,
@@ -4515,6 +5163,10 @@
     ],
     "flagEmoji": "🇼🇸",
     "currency": "Samoan tālā",
+    "languages": [
+      "English",
+      "Samoan"
+    ],
     "flagUrl": "data/flags/WS.png",
     "emblemUrl": "data/emblems/WS.png",
     "independent": true,
@@ -4540,6 +5192,9 @@
     ],
     "flagEmoji": "🇸🇲",
     "currency": "Euro",
+    "languages": [
+      "Italian"
+    ],
     "flagUrl": "data/flags/SM.png",
     "emblemUrl": "data/emblems/SM.png",
     "independent": true,
@@ -4565,6 +5220,9 @@
     ],
     "flagEmoji": "🇸🇹",
     "currency": "São Tomé and Príncipe dobra",
+    "languages": [
+      "Portuguese"
+    ],
     "flagUrl": "data/flags/ST.png",
     "emblemUrl": "data/emblems/ST.png",
     "independent": true,
@@ -4590,6 +5248,9 @@
     ],
     "flagEmoji": "🇸🇦",
     "currency": "Saudi riyal",
+    "languages": [
+      "Arabic"
+    ],
     "flagUrl": "data/flags/SA.png",
     "emblemUrl": "data/emblems/SA.png",
     "independent": true,
@@ -4615,6 +5276,9 @@
     ],
     "flagEmoji": "🇸🇳",
     "currency": "West African CFA franc",
+    "languages": [
+      "French"
+    ],
     "flagUrl": "data/flags/SN.png",
     "emblemUrl": "data/emblems/SN.png",
     "independent": true,
@@ -4640,6 +5304,9 @@
     ],
     "flagEmoji": "🇷🇸",
     "currency": "Serbian dinar",
+    "languages": [
+      "Serbian"
+    ],
     "flagUrl": "data/flags/RS.png",
     "emblemUrl": "data/emblems/RS.png",
     "independent": true,
@@ -4665,6 +5332,11 @@
     ],
     "flagEmoji": "🇸🇨",
     "currency": "Seychellois rupee",
+    "languages": [
+      "English",
+      "French",
+      "Seychellois Creole"
+    ],
     "flagUrl": "data/flags/SC.png",
     "emblemUrl": "data/emblems/SC.png",
     "independent": true,
@@ -4690,6 +5362,9 @@
     ],
     "flagEmoji": "🇸🇱",
     "currency": "Sierra Leonean leone",
+    "languages": [
+      "English"
+    ],
     "flagUrl": "data/flags/SL.png",
     "emblemUrl": "data/emblems/SL.png",
     "independent": true,
@@ -4715,6 +5390,12 @@
     ],
     "flagEmoji": "🇸🇬",
     "currency": "Singapore dollar",
+    "languages": [
+      "Chinese",
+      "English",
+      "Malay",
+      "Tamil"
+    ],
     "flagUrl": "data/flags/SG.png",
     "emblemUrl": null,
     "independent": true,
@@ -4740,6 +5421,11 @@
     ],
     "flagEmoji": "🇸🇽",
     "currency": "Netherlands Antillean guilder",
+    "languages": [
+      "Dutch",
+      "English",
+      "French"
+    ],
     "flagUrl": "data/flags/SX.png",
     "emblemUrl": null,
     "independent": false,
@@ -4765,6 +5451,9 @@
     ],
     "flagEmoji": "🇸🇰",
     "currency": "Euro",
+    "languages": [
+      "Slovak"
+    ],
     "flagUrl": "data/flags/SK.png",
     "emblemUrl": "data/emblems/SK.png",
     "independent": true,
@@ -4790,6 +5479,9 @@
     ],
     "flagEmoji": "🇸🇮",
     "currency": "Euro",
+    "languages": [
+      "Slovene"
+    ],
     "flagUrl": "data/flags/SI.png",
     "emblemUrl": "data/emblems/SI.png",
     "independent": true,
@@ -4815,6 +5507,9 @@
     ],
     "flagEmoji": "🇸🇧",
     "currency": "Solomon Islands dollar",
+    "languages": [
+      "English"
+    ],
     "flagUrl": "data/flags/SB.png",
     "emblemUrl": "data/emblems/SB.png",
     "independent": true,
@@ -4840,6 +5535,10 @@
     ],
     "flagEmoji": "🇸🇴",
     "currency": "Somali shilling",
+    "languages": [
+      "Arabic",
+      "Somali"
+    ],
     "flagUrl": "data/flags/SO.png",
     "emblemUrl": "data/emblems/SO.png",
     "independent": true,
@@ -4865,6 +5564,10 @@
     ],
     "flagEmoji": null,
     "currency": "Somaliland shilling",
+    "languages": [
+      "Arabic",
+      "Somali"
+    ],
     "flagUrl": null,
     "emblemUrl": null,
     "independent": false,
@@ -4890,6 +5593,19 @@
     ],
     "flagEmoji": "🇿🇦",
     "currency": "South African rand",
+    "languages": [
+      "Afrikaans",
+      "English",
+      "Northern Sotho",
+      "Southern Ndebele",
+      "Southern Sotho",
+      "Swazi",
+      "Tsonga",
+      "Tswana",
+      "Venda",
+      "Xhosa",
+      "Zulu"
+    ],
     "flagUrl": "data/flags/ZA.png",
     "emblemUrl": "data/emblems/ZA.png",
     "independent": true,
@@ -4915,6 +5631,9 @@
     ],
     "flagEmoji": "🇰🇷",
     "currency": "South Korean won",
+    "languages": [
+      "Korean"
+    ],
     "flagUrl": "data/flags/KR.png",
     "emblemUrl": "data/emblems/KR.png",
     "independent": true,
@@ -4940,6 +5659,9 @@
     ],
     "flagEmoji": "🇸🇸",
     "currency": "South Sudanese pound",
+    "languages": [
+      "English"
+    ],
     "flagUrl": "data/flags/SS.png",
     "emblemUrl": "data/emblems/SS.png",
     "independent": true,
@@ -4965,6 +5687,9 @@
     ],
     "flagEmoji": "🇪🇸",
     "currency": "Euro",
+    "languages": [
+      "Spanish"
+    ],
     "flagUrl": "data/flags/ES.png",
     "emblemUrl": "data/emblems/ES.png",
     "independent": true,
@@ -4990,6 +5715,10 @@
     ],
     "flagEmoji": "🇱🇰",
     "currency": "Sri Lankan rupee",
+    "languages": [
+      "Sinhala",
+      "Tamil"
+    ],
     "flagUrl": "data/flags/LK.png",
     "emblemUrl": "data/emblems/LK.png",
     "independent": true,
@@ -5015,6 +5744,10 @@
     ],
     "flagEmoji": "🇸🇩",
     "currency": "Sudanese pound",
+    "languages": [
+      "Arabic",
+      "English"
+    ],
     "flagUrl": "data/flags/SD.png",
     "emblemUrl": "data/emblems/SD.png",
     "independent": true,
@@ -5040,6 +5773,9 @@
     ],
     "flagEmoji": "🇸🇷",
     "currency": "Surinamese dollar",
+    "languages": [
+      "Dutch"
+    ],
     "flagUrl": "data/flags/SR.png",
     "emblemUrl": "data/emblems/SR.png",
     "independent": true,
@@ -5065,6 +5801,9 @@
     ],
     "flagEmoji": "🇸🇪",
     "currency": "Swedish krona",
+    "languages": [
+      "Swedish"
+    ],
     "flagUrl": "data/flags/SE.png",
     "emblemUrl": "data/emblems/SE.png",
     "independent": true,
@@ -5090,6 +5829,12 @@
     ],
     "flagEmoji": "🇨🇭",
     "currency": "Swiss franc",
+    "languages": [
+      "French",
+      "German",
+      "Italian",
+      "Romansh"
+    ],
     "flagUrl": "data/flags/CH.png",
     "emblemUrl": "data/emblems/CH.png",
     "independent": true,
@@ -5115,6 +5860,9 @@
     ],
     "flagEmoji": "🇸🇾",
     "currency": "Syrian pound",
+    "languages": [
+      "Arabic"
+    ],
     "flagUrl": "data/flags/SY.png",
     "emblemUrl": null,
     "independent": true,
@@ -5140,6 +5888,9 @@
     ],
     "flagEmoji": "🇹🇼",
     "currency": "New Taiwan dollar",
+    "languages": [
+      "Chinese"
+    ],
     "flagUrl": "data/flags/TW.png",
     "emblemUrl": null,
     "independent": false,
@@ -5165,6 +5916,10 @@
     ],
     "flagEmoji": "🇹🇯",
     "currency": "Tajikistani somoni",
+    "languages": [
+      "Russian",
+      "Tajik"
+    ],
     "flagUrl": "data/flags/TJ.png",
     "emblemUrl": "data/emblems/TJ.png",
     "independent": true,
@@ -5190,6 +5945,10 @@
     ],
     "flagEmoji": "🇹🇿",
     "currency": "Tanzanian shilling",
+    "languages": [
+      "English",
+      "Swahili"
+    ],
     "flagUrl": "data/flags/TZ.png",
     "emblemUrl": null,
     "independent": true,
@@ -5215,6 +5974,9 @@
     ],
     "flagEmoji": "🇹🇭",
     "currency": "Thai baht",
+    "languages": [
+      "Thai"
+    ],
     "flagUrl": "data/flags/TH.png",
     "emblemUrl": "data/emblems/TH.png",
     "independent": true,
@@ -5240,6 +6002,10 @@
     ],
     "flagEmoji": "🇹🇱",
     "currency": "United States dollar",
+    "languages": [
+      "Portuguese",
+      "Tetum"
+    ],
     "flagUrl": "data/flags/TL.png",
     "emblemUrl": "data/emblems/TL.png",
     "independent": true,
@@ -5265,6 +6031,9 @@
     ],
     "flagEmoji": "🇹🇬",
     "currency": "West African CFA franc",
+    "languages": [
+      "French"
+    ],
     "flagUrl": "data/flags/TG.png",
     "emblemUrl": "data/emblems/TG.png",
     "independent": true,
@@ -5290,6 +6059,10 @@
     ],
     "flagEmoji": "🇹🇴",
     "currency": "Tongan paʻanga",
+    "languages": [
+      "English",
+      "Tongan"
+    ],
     "flagUrl": "data/flags/TO.png",
     "emblemUrl": "data/emblems/TO.png",
     "independent": true,
@@ -5315,6 +6088,9 @@
     ],
     "flagEmoji": "🇹🇹",
     "currency": "Trinidad and Tobago dollar",
+    "languages": [
+      "English"
+    ],
     "flagUrl": "data/flags/TT.png",
     "emblemUrl": "data/emblems/TT.png",
     "independent": true,
@@ -5340,6 +6116,9 @@
     ],
     "flagEmoji": "🇹🇳",
     "currency": "Tunisian dinar",
+    "languages": [
+      "Arabic"
+    ],
     "flagUrl": "data/flags/TN.png",
     "emblemUrl": "data/emblems/TN.png",
     "independent": true,
@@ -5365,6 +6144,9 @@
     ],
     "flagEmoji": "🇹🇷",
     "currency": "Turkish lira",
+    "languages": [
+      "Turkish"
+    ],
     "flagUrl": "data/flags/TR.png",
     "emblemUrl": null,
     "independent": true,
@@ -5390,6 +6172,10 @@
     ],
     "flagEmoji": "🇹🇲",
     "currency": "Turkmenistan manat",
+    "languages": [
+      "Russian",
+      "Turkmen"
+    ],
     "flagUrl": "data/flags/TM.png",
     "emblemUrl": "data/emblems/TM.png",
     "independent": true,
@@ -5415,6 +6201,9 @@
     ],
     "flagEmoji": "🇹🇨",
     "currency": "United States dollar",
+    "languages": [
+      "English"
+    ],
     "flagUrl": "data/flags/TC.png",
     "emblemUrl": "data/emblems/TC.png",
     "independent": false,
@@ -5440,6 +6229,10 @@
     ],
     "flagEmoji": "🇺🇬",
     "currency": "Ugandan shilling",
+    "languages": [
+      "English",
+      "Swahili"
+    ],
     "flagUrl": "data/flags/UG.png",
     "emblemUrl": "data/emblems/UG.png",
     "independent": true,
@@ -5465,6 +6258,9 @@
     ],
     "flagEmoji": "🇺🇦",
     "currency": "Ukrainian hryvnia",
+    "languages": [
+      "Ukrainian"
+    ],
     "flagUrl": "data/flags/UA.png",
     "emblemUrl": "data/emblems/UA.png",
     "independent": true,
@@ -5490,6 +6286,9 @@
     ],
     "flagEmoji": "🇦🇪",
     "currency": "United Arab Emirates dirham",
+    "languages": [
+      "Arabic"
+    ],
     "flagUrl": "data/flags/AE.png",
     "emblemUrl": "data/emblems/AE.png",
     "independent": true,
@@ -5515,6 +6314,9 @@
     ],
     "flagEmoji": "🇬🇧",
     "currency": "British pound",
+    "languages": [
+      "English"
+    ],
     "flagUrl": "data/flags/GB.png",
     "emblemUrl": "data/emblems/GB.png",
     "independent": true,
@@ -5540,6 +6342,9 @@
     ],
     "flagEmoji": "🇺🇸",
     "currency": "United States dollar",
+    "languages": [
+      "English"
+    ],
     "flagUrl": "data/flags/US.png",
     "emblemUrl": "data/emblems/US.png",
     "independent": true,
@@ -5565,6 +6370,9 @@
     ],
     "flagEmoji": "🇻🇮",
     "currency": "United States dollar",
+    "languages": [
+      "English"
+    ],
     "flagUrl": "data/flags/VI.png",
     "emblemUrl": null,
     "independent": false,
@@ -5590,6 +6398,9 @@
     ],
     "flagEmoji": "🇺🇾",
     "currency": "Uruguayan peso",
+    "languages": [
+      "Spanish"
+    ],
     "flagUrl": "data/flags/UY.png",
     "emblemUrl": "data/emblems/UY.png",
     "independent": true,
@@ -5615,6 +6426,10 @@
     ],
     "flagEmoji": "🇺🇿",
     "currency": "Uzbekistani soʻm",
+    "languages": [
+      "Russian",
+      "Uzbek"
+    ],
     "flagUrl": "data/flags/UZ.png",
     "emblemUrl": "data/emblems/UZ.png",
     "independent": true,
@@ -5640,6 +6455,11 @@
     ],
     "flagEmoji": "🇻🇺",
     "currency": "Vanuatu vatu",
+    "languages": [
+      "Bislama",
+      "English",
+      "French"
+    ],
     "flagUrl": "data/flags/VU.png",
     "emblemUrl": "data/emblems/VU.png",
     "independent": true,
@@ -5665,6 +6485,10 @@
     ],
     "flagEmoji": "🇻🇦",
     "currency": "Euro",
+    "languages": [
+      "Italian",
+      "Latin"
+    ],
     "flagUrl": "data/flags/VA.png",
     "emblemUrl": null,
     "independent": true,
@@ -5690,6 +6514,9 @@
     ],
     "flagEmoji": "🇻🇪",
     "currency": "Venezuelan bolívar soberano",
+    "languages": [
+      "Spanish"
+    ],
     "flagUrl": "data/flags/VE.png",
     "emblemUrl": "data/emblems/VE.png",
     "independent": true,
@@ -5715,6 +6542,9 @@
     ],
     "flagEmoji": "🇻🇳",
     "currency": "Vietnamese đồng",
+    "languages": [
+      "Vietnamese"
+    ],
     "flagUrl": "data/flags/VN.png",
     "emblemUrl": "data/emblems/VN.png",
     "independent": true,
@@ -5740,6 +6570,9 @@
     ],
     "flagEmoji": "🇼🇫",
     "currency": "CFP franc",
+    "languages": [
+      "French"
+    ],
     "flagUrl": "data/flags/WF.png",
     "emblemUrl": null,
     "independent": false,
@@ -5765,6 +6598,11 @@
     ],
     "flagEmoji": "🇪🇭",
     "currency": "Algerian dinar",
+    "languages": [
+      "Berber",
+      "Hassaniya",
+      "Spanish"
+    ],
     "flagUrl": "data/flags/EH.png",
     "emblemUrl": "data/emblems/EH.png",
     "independent": false,
@@ -5790,6 +6628,9 @@
     ],
     "flagEmoji": "🇾🇪",
     "currency": "Yemeni rial",
+    "languages": [
+      "Arabic"
+    ],
     "flagUrl": "data/flags/YE.png",
     "emblemUrl": "data/emblems/YE.png",
     "independent": true,
@@ -5815,6 +6656,9 @@
     ],
     "flagEmoji": "🇿🇲",
     "currency": "Zambian kwacha",
+    "languages": [
+      "English"
+    ],
     "flagUrl": "data/flags/ZM.png",
     "emblemUrl": "data/emblems/ZM.png",
     "independent": true,
@@ -5840,6 +6684,23 @@
     ],
     "flagEmoji": "🇿🇼",
     "currency": "Botswana pula",
+    "languages": [
+      "Chewa",
+      "Chibarwe",
+      "English",
+      "Kalanga",
+      "Khoisan",
+      "Ndau",
+      "Northern Ndebele",
+      "Shona",
+      "Sotho",
+      "Tonga",
+      "Tsonga",
+      "Tswana",
+      "Venda",
+      "Xhosa",
+      "Zimbabwean Sign Language"
+    ],
     "flagUrl": "data/flags/ZW.png",
     "emblemUrl": "data/emblems/ZW.png",
     "independent": true,
