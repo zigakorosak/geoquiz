@@ -35,8 +35,11 @@ const assetsIn = (html) =>
 async function cachePage(res) {
   const cache = await caches.open(APP_CACHE);
   const assets = assetsIn(await res.clone().text());
-  await cache.put(PAGE, res);
+  // Assets before the page: if one fails (e.g. a visit mid-deploy, new
+  // page up but its JS not yet), the old page and its assets stay cached
+  // together instead of a page whose scripts were never stored.
   await cache.addAll(assets);
+  await cache.put(PAGE, res);
   const keep = new Set([PAGE, ...STATIC, ...assets]);
   for (const req of await cache.keys()) if (!keep.has(req.url)) await cache.delete(req);
 }
@@ -61,19 +64,21 @@ self.addEventListener("activate", (e) => {
   })());
 });
 
-// Network first, falling back to the cache after NETWORK_TIMEOUT or when
-// offline. A late network answer still refreshes the cache via `store`.
+// Network first, falling back to the cache after NETWORK_TIMEOUT, when
+// offline, or on an HTTP error (a 503 from the host shouldn't beat a good
+// cached copy). A late network answer still refreshes the cache via `store`.
 async function networkFirst(e, cacheKey, store) {
   const network = fetch(e.request, { cache: "no-cache" });
   e.waitUntil(network.then((res) => res.ok && store(res.clone())).catch(() => {}));
   const timeout = new Promise((resolve) => setTimeout(resolve, NETWORK_TIMEOUT));
+  let res;
   try {
-    const res = await Promise.race([network, timeout]);
-    if (res) return res;
+    res = await Promise.race([network, timeout]);
   } catch {
     // Offline: fall through to the cache.
   }
-  return (await caches.match(cacheKey)) ?? network;
+  if (res?.ok) return res;
+  return (await caches.match(cacheKey)) ?? res ?? network;
 }
 
 async function staleWhileRevalidate(e) {
@@ -92,7 +97,9 @@ self.addEventListener("fetch", (e) => {
   if (request.method !== "GET" || !request.url.startsWith(self.location.origin)) return;
   const path = request.url.slice(url("./").length).split(/[?#]/)[0];
 
-  if (request.mode === "navigate") {
+  // Only the app page itself: opening e.g. data/countries.json in a tab
+  // must not be cached as the page.
+  if (request.mode === "navigate" && (path === "" || path === "index.html")) {
     e.respondWith(networkFirst(e, PAGE, cachePage));
   } else if (/^data\/[^/]+\.json$/.test(path)) {
     const key = url(path);

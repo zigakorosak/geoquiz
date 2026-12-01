@@ -1857,9 +1857,12 @@ run succeeds.
 maskable and Apple icons, the others are rendered from `favicon.svg`.
 `public/sw.js` (registered from `main.js`, production builds only):
 
-- **Page**: network-first, 3 s timeout, cache when offline — an online
-  launch always gets the latest deploy. Each fresh page re-caches the
-  hashed `assets/*` it references and drops old ones.
+- **Page** (navigations to `./` or `index.html` only): network-first, 3 s
+  timeout, cache when offline or on an HTTP error — an online launch
+  always gets the latest deploy. Each fresh page caches the hashed
+  `assets/*` it references *before* replacing the cached page (so a
+  half-uploaded deploy can't leave a page without its scripts), then drops
+  old ones.
 - **`assets/*`**: cache-first (hashed names never go stale).
 - **`data/*.json`**: network-first like the page (same names across
   deploys, regenerated alongside the code that reads them), all six

@@ -19,6 +19,20 @@ online load and then offline. Firefox's emulated offline mode doesn't
 cover service-worker fetches (an unseen flag "loaded"), so its offline
 run stopped the server instead.
 
+Bug round on the worker, each reproduced in Chromium against a local
+server that can 503 or serve a half-uploaded deploy, then re-run fixed:
+- A visit mid-deploy (new index.html up, its JS not yet) cached the new
+  page before its assets failed, so the app was blank offline. Assets are
+  now cached first; on failure the old page and assets stay together.
+- Opening a data file in a tab (`data/countries.json`) was cached as the
+  page, and offline the app opened as raw JSON. Only navigations to the
+  page itself (`./`, `index.html`) are treated as the page.
+- A 503 from the host beat a good cached copy (page and data). HTTP
+  errors now fall back to the cache, like being offline.
+Regression in Chromium and Firefox: World map (473 paths) with the server
+down, seen/unseen flags, a new deploy picked up, and a full quiz round
+(Countries → map click, Europe) started with the server down.
+
 ## 2026-11-25 — Languages
 
 Every country now carries its official languages (`languages`, from
