@@ -42,3 +42,9 @@ function showSettings() {
 }
 
 showHome();
+
+// Offline support and installability (public/sw.js). Production only: in
+// dev it would serve stale files.
+if (import.meta.env.PROD && "serviceWorker" in navigator) {
+  navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch(() => {});
+}

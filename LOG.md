@@ -3,6 +3,22 @@
 Newest entries at the top. See `DESIGN.md` for the architecture this log
 refers to.
 
+## 2026-12-01 — Installable, works offline
+
+Web app manifest and icons (regular, maskable, Apple) and a service
+worker (`public/sw.js`, see DESIGN.md "Offline and installing"): page and
+`data/*.json` network-first with a 3 s timeout, hashed assets
+cache-first, the map JSONs precached, flags/emblems cached on first view.
+
+Verified with Playwright (scratch scripts, deleted after) on a local copy
+of the build under `/geoquiz/`: Chromium reports no installability
+errors; in Chromium and Firefox the worker controls the page, the World
+and China maps render offline (473 / 36 paths), a flag seen online loads
+offline and an unseen one doesn't, and a changed page shows on the next
+online load and then offline. Firefox's emulated offline mode doesn't
+cover service-worker fetches (an unseen flag "loaded"), so its offline
+run stopped the server instead.
+
 ## 2026-11-25 — Languages
 
 Every country now carries its official languages (`languages`, from

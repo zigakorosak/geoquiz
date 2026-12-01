@@ -1850,6 +1850,28 @@ repo admins, only to the Action at run time) — there's no way to double-
 check a value after the fact except by watching whether the next deploy
 run succeeds.
 
+## Offline and installing
+
+`public/manifest.webmanifest` + icons make it installable (standalone,
+`#10141c`); `icon-maskable.svg` at the repo root is the source of the
+maskable and Apple icons, the others are rendered from `favicon.svg`.
+`public/sw.js` (registered from `main.js`, production builds only):
+
+- **Page**: network-first, 3 s timeout, cache when offline — an online
+  launch always gets the latest deploy. Each fresh page re-caches the
+  hashed `assets/*` it references and drops old ones.
+- **`assets/*`**: cache-first (hashed names never go stale).
+- **`data/*.json`**: network-first like the page (same names across
+  deploys, regenerated alongside the code that reads them), all six
+  precached at install (~1 MB) so every map works offline from the first
+  visit.
+- **`data/flags/`, `data/emblems/`** (~14 MB): cached when first shown,
+  then stale-while-revalidate; not precached, so offline image rounds only
+  have the images already seen.
+
+Bump `VERSION` in `sw.js` when the icons, favicon or manifest change
+(they're cached once, at install).
+
 ## Environment notes
 
 - npm was not installed on this machine initially (only the `nodejs`

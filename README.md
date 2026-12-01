@@ -29,6 +29,10 @@ Live at **[zigakorosak.com/geoquiz](https://zigakorosak.com/geoquiz/)**.
 - Tiny islands (French Polynesia, Kiribati, the Caribbean) are drawn as
   dots until you zoom in far enough to see their real shape.
 - Per-round timer with total/average time in the end-of-game summary.
+- **Installable and offline**: Add to Home Screen / Install app opens it
+  full screen; after one online visit every map works offline (flags and
+  emblems: the ones already seen). Online launches always get the latest
+  deploy.
 
 ## Tech stack
 
@@ -97,6 +101,7 @@ src/
   ui/         — screens: home, wizard, game, map explore, settings
   main.js     — top-level screen router
 public/data/  — generated quiz items + map topologies
+public/sw.js  — service worker (offline); manifest + icons alongside it
 scripts/      — data-generation and archiving scripts
 ```
 
