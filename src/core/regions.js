@@ -168,8 +168,37 @@ export const regions = [
   { key: "world", label: "World", match: () => true },
 ];
 
+// Slovenia's 12 statistical regions, as a region filter over the
+// Slovenian towns and municipalities (datasets.js `regionsKey`). Leaves
+// only: no branches.
+const SLOVENIAN_REGIONS = [
+  "Gorenjska",
+  "Goriška",
+  "Jugovzhodna Slovenija",
+  "Koroška",
+  "Obalno-kraška",
+  "Osrednjeslovenska",
+  "Podravska",
+  "Pomurska",
+  "Posavska",
+  "Primorsko-notranjska",
+  "Savinjska",
+  "Zasavska",
+];
+export const slovenianRegions = [
+  { key: "si-all", label: "All of Slovenia", match: () => true },
+  ...SLOVENIAN_REGIONS.map((name) => ({ key: `si-${name}`, label: name, match: (item) => item.region === name })),
+];
+
+const regionLists = { world: regions, slovenia: slovenianRegions };
+
+// The region list a dataset filters by (datasets.js `regionsKey`).
+export function regionsFor(meta) {
+  return regionLists[meta?.regionsKey ?? "world"];
+}
+
 export function getRegion(key) {
-  for (const r of regions) {
+  for (const r of [...regions, ...slovenianRegions]) {
     if (r.key === key) return r;
     const child = r.children?.find((c) => c.key === key);
     if (child) return child;

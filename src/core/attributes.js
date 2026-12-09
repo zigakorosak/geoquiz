@@ -96,6 +96,39 @@ export const attributes = {
     checkAnswer: (guessId, item) => guessId === item.id,
     formatAnswer: (item) => item.name,
   },
+  // A town's place on the map — a point, not a shape (Slovenian towns,
+  // datasets.js). Shown as a marker over the municipality map; answered by
+  // dropping a pin, right within the dataset's `pinRadiusKm` of the town
+  // (inputs.js's map-pin, `pinTarget: "point"`). Correctness is by item
+  // identity like location: the pin widget reports the town's id when the
+  // pin is close enough.
+  point: {
+    key: "point",
+    label: "Location on the Map",
+    canBePrompt: true,
+    canBeAnswer: true,
+    promptKind: "map-point",
+    answerKinds: ["map-pin"],
+    pinTarget: "point",
+    getValue: (item) => (item.latlng ? item.id : null),
+    checkAnswer: (guessId, item) => guessId === item.id,
+    formatAnswer: (item) => item.name,
+  },
+  // Which municipality a town is in. Shared by many towns (Ljubljana's
+  // has 30-odd settlements), so as a question it reads "a town in …" and
+  // QuizSession accepts any of them, like region and currency.
+  municipality: {
+    key: "municipality",
+    label: "Municipality",
+    canBePrompt: true,
+    canBeAnswer: true,
+    promptKind: "text",
+    answerKinds: ["text-guess", "multiple-choice"],
+    placeholder: "Type the municipality...",
+    getValue: (item) => item.municipality,
+    checkAnswer: (guess, item) => normalizeText(guess) === normalizeText(item.municipality),
+    formatAnswer: (item) => item.municipality,
+  },
   currency: {
     key: "currency",
     label: "Currency",

@@ -20,6 +20,12 @@ Live at **[zigakorosak.com/geoquiz](https://zigakorosak.com/geoquiz/)**.
   states only), each showing how many items it'd leave you with.
 - **US States**, reached from the Americas region step, with its own map
   and state capitals.
+- **Slovenia**: all ~6,000 settlements (towns, villages, hamlets) with
+  their 2026 population, the 212 municipalities and the 12 statistical
+  regions. Towns are found by dropping a pin (right within 5 km) or named
+  from a marker; a two-handled population slider with presets (Cities,
+  Official towns, Villages, …) picks which places, and any game can be
+  limited to one region.
 - A free-explore **Map** mode with no quiz mechanics — just click a country
   to see its name.
 - Smooth scroll/pinch/drag zoom, with an unbounded world view that scrolls
@@ -64,7 +70,13 @@ hand-maintained:
 ```bash
 npm run generate-data              # countries + world map (public/data/countries.json, world-50m.json)
 npm run generate-us-states-data    # US states + map (public/data/us-states.json, us-states-topology.json)
+npm run generate-slovenia-data     # Slovenian towns, municipalities, regions + map (public/data/slovenia-*.json)
 ```
+
+The Slovenia script downloads its sources (SURS population, GeoNames,
+Wikidata, Eurostat GISCO boundaries) into `node_modules/.cache/slovenia/`
+on the first run; delete that folder to fetch fresh data (e.g. next
+year's population).
 
 Re-run these after bumping `world-countries`/`world-atlas`/`us-atlas`, or
 to change the map resolution (see `MAP_RESOLUTION` in

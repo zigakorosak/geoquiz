@@ -455,7 +455,13 @@ const renderers = {
     map.setClickable(
       true,
       (lon, lat, containingId) => {
-        if (target === "capital" && item.capitalLatLng) {
+        if (target === "point") {
+          // A town (attributes.js "point"): right within the dataset's
+          // radius of it. Anything else reports the municipality the pin
+          // landed in — never a town id, so never accidentally right.
+          const distanceKm = haversineKmLatLon([lat, lon], item.latlng);
+          onSelect(distanceKm <= (dataset.pinRadiusKm ?? CAPITAL_CORRECT_RADIUS_KM) ? item.id : containingId ?? TOO_FAR_FROM_CAPITAL);
+        } else if (target === "capital" && item.capitalLatLng) {
           const distanceKm = haversineKmLatLon([lat, lon], item.capitalLatLng);
           const withinRadius = distanceKm <= CAPITAL_CORRECT_RADIUS_KM;
           onSelect(withinRadius ? item.id : containingId === item.id ? TOO_FAR_FROM_CAPITAL : containingId);
@@ -492,7 +498,8 @@ const renderers = {
         // the target's own shape. Revealing "here's the real country you
         // were standing in" would give away exactly the kind of shape
         // information a borderless map exists to withhold.
-        map.markResult(null, attr.getValue(item));
+        // (A town has no shape of its own to mark, only its point.)
+        if (target !== "point") map.markResult(null, attr.getValue(item));
         // revealBorderDistance/revealCapitalDistance both compute the km
         // figure below *and* draw the reveal on the map itself —
         // revealBorderDistance shows 0/no line whenever the pin already
@@ -501,9 +508,15 @@ const renderers = {
         // always shows the capital's own point + a line to it, correct or
         // not, since the precise distance is worth seeing either way.
         const rawDistance =
-          target === "capital" ? map.revealCapitalDistance(item.capitalLatLng) : map.revealBorderDistance(attr.getValue(item));
-        const distance = rawDistance != null ? Math.round(rawDistance) : null;
-        const distanceLabel = target === "capital" ? "the capital" : "its border";
+          target === "point"
+            ? map.revealCapitalDistance(item.latlng)
+            : target === "capital"
+              ? map.revealCapitalDistance(item.capitalLatLng)
+              : map.revealBorderDistance(attr.getValue(item));
+        // Towns are close together: whole km is too coarse near the target.
+        const distance =
+          rawDistance == null ? null : target === "point" && rawDistance < 10 ? Math.round(rawDistance * 10) / 10 : Math.round(rawDistance);
+        const distanceLabel = target === "point" ? "it" : target === "capital" ? "the capital" : "its border";
         const distanceText = distance != null ? ` You were ${distance} km from ${distanceLabel}.` : "";
         feedback.textContent = correct ? `Correct!${distanceText}` : `Correct answer: ${attr.formatAnswer(item)}.${distanceText}`;
       },

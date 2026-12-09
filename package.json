@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "generate-data": "node scripts/generate-data.mjs",
     "generate-us-states-data": "node scripts/generate-us-states-data.mjs",
+    "generate-slovenia-data": "node scripts/generate-slovenia-data.mjs",
     "archive": "bash scripts/archive.sh"
   },
   "devDependencies": {

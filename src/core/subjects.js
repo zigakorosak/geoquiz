@@ -39,5 +39,17 @@ export const subjects = [
   // and on the map (any country with exactly those official languages
   // counts), and "what do they speak in …" takes any one of them typed.
   { key: "languages", label: "Languages", available: true, datasetKey: "countries", attributeKeys: ["name", "location", "language"] },
+  // Slovenia: picking it asks which of its three datasets (gameWizard.js's
+  // `children` step). Towns have a population-range step of their own.
+  {
+    key: "slovenia",
+    label: "Slovenia",
+    available: true,
+    children: [
+      { key: "si-towns", label: "Towns and villages", available: true, datasetKey: "si-towns" },
+      { key: "si-municipalities", label: "Municipalities", available: true, datasetKey: "si-municipalities" },
+      { key: "si-regions", label: "Regions", available: true, datasetKey: "si-regions" },
+    ],
+  },
   { key: "cities", label: "Cities", available: false },
 ];

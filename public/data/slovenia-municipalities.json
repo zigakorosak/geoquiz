@@ -1,0 +1,1311 @@
+[
+ {
+  "id": "001",
+  "name": "Ajdovščina",
+  "region": "Goriška",
+  "population": 19977
+ },
+ {
+  "id": "213",
+  "name": "Ankaran",
+  "aliases": [
+   "Ankaran/Ancarano",
+   "Ancarano"
+  ],
+  "region": "Obalno-kraška",
+  "population": 3444
+ },
+ {
+  "id": "195",
+  "name": "Apače",
+  "region": "Pomurska",
+  "population": 3562
+ },
+ {
+  "id": "002",
+  "name": "Beltinci",
+  "region": "Pomurska",
+  "population": 8078
+ },
+ {
+  "id": "148",
+  "name": "Benedikt",
+  "region": "Podravska",
+  "population": 2727
+ },
+ {
+  "id": "149",
+  "name": "Bistrica ob Sotli",
+  "region": "Posavska",
+  "population": 1334
+ },
+ {
+  "id": "003",
+  "name": "Bled",
+  "region": "Gorenjska",
+  "population": 8103
+ },
+ {
+  "id": "150",
+  "name": "Bloke",
+  "region": "Primorsko-notranjska",
+  "population": 1563
+ },
+ {
+  "id": "004",
+  "name": "Bohinj",
+  "region": "Gorenjska",
+  "population": 5216
+ },
+ {
+  "id": "005",
+  "name": "Borovnica",
+  "region": "Osrednjeslovenska",
+  "population": 4688
+ },
+ {
+  "id": "006",
+  "name": "Bovec",
+  "region": "Goriška",
+  "population": 3052
+ },
+ {
+  "id": "151",
+  "name": "Braslovče",
+  "region": "Savinjska",
+  "population": 5908
+ },
+ {
+  "id": "007",
+  "name": "Brda",
+  "region": "Goriška",
+  "population": 5564
+ },
+ {
+  "id": "008",
+  "name": "Brezovica",
+  "region": "Osrednjeslovenska",
+  "population": 13202
+ },
+ {
+  "id": "009",
+  "name": "Brežice",
+  "region": "Posavska",
+  "population": 24412
+ },
+ {
+  "id": "152",
+  "name": "Cankova",
+  "region": "Pomurska",
+  "population": 1748
+ },
+ {
+  "id": "011",
+  "name": "Celje",
+  "region": "Savinjska",
+  "population": 49802
+ },
+ {
+  "id": "012",
+  "name": "Cerklje na Gorenjskem",
+  "region": "Gorenjska",
+  "population": 8029
+ },
+ {
+  "id": "013",
+  "name": "Cerknica",
+  "region": "Primorsko-notranjska",
+  "population": 11899
+ },
+ {
+  "id": "014",
+  "name": "Cerkno",
+  "region": "Goriška",
+  "population": 4445
+ },
+ {
+  "id": "153",
+  "name": "Cerkvenjak",
+  "region": "Podravska",
+  "population": 2250
+ },
+ {
+  "id": "196",
+  "name": "Cirkulane",
+  "region": "Podravska",
+  "population": 2357
+ },
+ {
+  "id": "015",
+  "name": "Črenšovci",
+  "region": "Pomurska",
+  "population": 3870
+ },
+ {
+  "id": "016",
+  "name": "Črna na Koroškem",
+  "region": "Koroška",
+  "population": 3001
+ },
+ {
+  "id": "017",
+  "name": "Črnomelj",
+  "region": "Jugovzhodna Slovenija",
+  "population": 14170
+ },
+ {
+  "id": "018",
+  "name": "Destrnik",
+  "region": "Podravska",
+  "population": 2737
+ },
+ {
+  "id": "019",
+  "name": "Divača",
+  "region": "Obalno-kraška",
+  "population": 4604
+ },
+ {
+  "id": "154",
+  "name": "Dobje",
+  "region": "Savinjska",
+  "population": 965
+ },
+ {
+  "id": "020",
+  "name": "Dobrepolje",
+  "region": "Osrednjeslovenska",
+  "population": 3946
+ },
+ {
+  "id": "155",
+  "name": "Dobrna",
+  "region": "Savinjska",
+  "population": 2347
+ },
+ {
+  "id": "021",
+  "name": "Dobrova - Polhov Gradec",
+  "region": "Osrednjeslovenska",
+  "population": 8082
+ },
+ {
+  "id": "156",
+  "name": "Dobrovnik",
+  "aliases": [
+   "Dobrovnik/Dobronak",
+   "Dobronak"
+  ],
+  "region": "Pomurska",
+  "population": 1217
+ },
+ {
+  "id": "022",
+  "name": "Dol pri Ljubljani",
+  "region": "Osrednjeslovenska",
+  "population": 6438
+ },
+ {
+  "id": "157",
+  "name": "Dolenjske Toplice",
+  "region": "Jugovzhodna Slovenija",
+  "population": 3666
+ },
+ {
+  "id": "023",
+  "name": "Domžale",
+  "region": "Osrednjeslovenska",
+  "population": 38326
+ },
+ {
+  "id": "024",
+  "name": "Dornava",
+  "region": "Podravska",
+  "population": 2915
+ },
+ {
+  "id": "025",
+  "name": "Dravograd",
+  "region": "Koroška",
+  "population": 8725
+ },
+ {
+  "id": "026",
+  "name": "Duplek",
+  "region": "Podravska",
+  "population": 7067
+ },
+ {
+  "id": "027",
+  "name": "Gorenja vas - Poljane",
+  "region": "Gorenjska",
+  "population": 7739
+ },
+ {
+  "id": "028",
+  "name": "Gorišnica",
+  "region": "Podravska",
+  "population": 4212
+ },
+ {
+  "id": "207",
+  "name": "Gorje",
+  "region": "Gorenjska",
+  "population": 2733
+ },
+ {
+  "id": "029",
+  "name": "Gornja Radgona",
+  "region": "Pomurska",
+  "population": 8555
+ },
+ {
+  "id": "030",
+  "name": "Gornji Grad",
+  "region": "Savinjska",
+  "population": 2534
+ },
+ {
+  "id": "031",
+  "name": "Gornji Petrovci",
+  "region": "Pomurska",
+  "population": 1918
+ },
+ {
+  "id": "158",
+  "name": "Grad",
+  "region": "Pomurska",
+  "population": 1953
+ },
+ {
+  "id": "032",
+  "name": "Grosuplje",
+  "region": "Osrednjeslovenska",
+  "population": 22276
+ },
+ {
+  "id": "159",
+  "name": "Hajdina",
+  "region": "Podravska",
+  "population": 4092
+ },
+ {
+  "id": "160",
+  "name": "Hoče - Slivnica",
+  "region": "Podravska",
+  "population": 12061
+ },
+ {
+  "id": "161",
+  "name": "Hodoš",
+  "aliases": [
+   "Hodoš/Hodos",
+   "Hodos"
+  ],
+  "region": "Pomurska",
+  "population": 335
+ },
+ {
+  "id": "162",
+  "name": "Horjul",
+  "region": "Osrednjeslovenska",
+  "population": 3085
+ },
+ {
+  "id": "034",
+  "name": "Hrastnik",
+  "region": "Zasavska",
+  "population": 8932
+ },
+ {
+  "id": "035",
+  "name": "Hrpelje - Kozina",
+  "region": "Obalno-kraška",
+  "population": 5451
+ },
+ {
+  "id": "036",
+  "name": "Idrija",
+  "region": "Goriška",
+  "population": 11482
+ },
+ {
+  "id": "037",
+  "name": "Ig",
+  "region": "Osrednjeslovenska",
+  "population": 7974
+ },
+ {
+  "id": "038",
+  "name": "Ilirska Bistrica",
+  "region": "Primorsko-notranjska",
+  "population": 13130
+ },
+ {
+  "id": "039",
+  "name": "Ivančna Gorica",
+  "region": "Osrednjeslovenska",
+  "population": 18272
+ },
+ {
+  "id": "040",
+  "name": "Izola",
+  "aliases": [
+   "Izola/Isola",
+   "Isola"
+  ],
+  "region": "Obalno-kraška",
+  "population": 16447
+ },
+ {
+  "id": "041",
+  "name": "Jesenice",
+  "region": "Gorenjska",
+  "population": 21769
+ },
+ {
+  "id": "163",
+  "name": "Jezersko",
+  "region": "Gorenjska",
+  "population": 679
+ },
+ {
+  "id": "042",
+  "name": "Juršinci",
+  "region": "Podravska",
+  "population": 2486
+ },
+ {
+  "id": "043",
+  "name": "Kamnik",
+  "region": "Osrednjeslovenska",
+  "population": 29800
+ },
+ {
+  "id": "044",
+  "name": "Kanal",
+  "region": "Goriška",
+  "population": 5047
+ },
+ {
+  "id": "045",
+  "name": "Kidričevo",
+  "region": "Podravska",
+  "population": 6606
+ },
+ {
+  "id": "046",
+  "name": "Kobarid",
+  "region": "Goriška",
+  "population": 3964
+ },
+ {
+  "id": "047",
+  "name": "Kobilje",
+  "region": "Pomurska",
+  "population": 502
+ },
+ {
+  "id": "048",
+  "name": "Kočevje",
+  "region": "Jugovzhodna Slovenija",
+  "population": 15595
+ },
+ {
+  "id": "049",
+  "name": "Komen",
+  "region": "Obalno-kraška",
+  "population": 3476
+ },
+ {
+  "id": "164",
+  "name": "Komenda",
+  "region": "Osrednjeslovenska",
+  "population": 6800
+ },
+ {
+  "id": "050",
+  "name": "Koper",
+  "aliases": [
+   "Koper/Capodistria",
+   "Capodistria"
+  ],
+  "region": "Obalno-kraška",
+  "population": 54795
+ },
+ {
+  "id": "197",
+  "name": "Kostanjevica na Krki",
+  "region": "Posavska",
+  "population": 2424
+ },
+ {
+  "id": "165",
+  "name": "Kostel",
+  "region": "Jugovzhodna Slovenija",
+  "population": 604
+ },
+ {
+  "id": "051",
+  "name": "Kozje",
+  "region": "Savinjska",
+  "population": 2996
+ },
+ {
+  "id": "052",
+  "name": "Kranj",
+  "region": "Gorenjska",
+  "population": 57491
+ },
+ {
+  "id": "053",
+  "name": "Kranjska Gora",
+  "region": "Gorenjska",
+  "population": 5143
+ },
+ {
+  "id": "166",
+  "name": "Križevci",
+  "region": "Pomurska",
+  "population": 3531
+ },
+ {
+  "id": "054",
+  "name": "Krško",
+  "region": "Posavska",
+  "population": 26210
+ },
+ {
+  "id": "055",
+  "name": "Kungota",
+  "region": "Podravska",
+  "population": 4670
+ },
+ {
+  "id": "056",
+  "name": "Kuzma",
+  "region": "Pomurska",
+  "population": 1663
+ },
+ {
+  "id": "057",
+  "name": "Laško",
+  "region": "Savinjska",
+  "population": 13023
+ },
+ {
+  "id": "058",
+  "name": "Lenart",
+  "region": "Podravska",
+  "population": 8674
+ },
+ {
+  "id": "059",
+  "name": "Lendava",
+  "aliases": [
+   "Lendava/Lendva",
+   "Lendva"
+  ],
+  "region": "Pomurska",
+  "population": 10088
+ },
+ {
+  "id": "060",
+  "name": "Litija",
+  "region": "Zasavska",
+  "population": 15887
+ },
+ {
+  "id": "061",
+  "name": "Ljubljana",
+  "region": "Osrednjeslovenska",
+  "population": 302826
+ },
+ {
+  "id": "062",
+  "name": "Ljubno",
+  "region": "Savinjska",
+  "population": 2476
+ },
+ {
+  "id": "063",
+  "name": "Ljutomer",
+  "region": "Pomurska",
+  "population": 10850
+ },
+ {
+  "id": "208",
+  "name": "Log - Dragomer",
+  "region": "Osrednjeslovenska",
+  "population": 3895
+ },
+ {
+  "id": "064",
+  "name": "Logatec",
+  "region": "Osrednjeslovenska",
+  "population": 15129
+ },
+ {
+  "id": "065",
+  "name": "Loška dolina",
+  "region": "Primorsko-notranjska",
+  "population": 3506
+ },
+ {
+  "id": "066",
+  "name": "Loški Potok",
+  "region": "Jugovzhodna Slovenija",
+  "population": 1839
+ },
+ {
+  "id": "167",
+  "name": "Lovrenc na Pohorju",
+  "region": "Podravska",
+  "population": 3070
+ },
+ {
+  "id": "067",
+  "name": "Luče",
+  "region": "Savinjska",
+  "population": 1396
+ },
+ {
+  "id": "068",
+  "name": "Lukovica",
+  "region": "Osrednjeslovenska",
+  "population": 6193
+ },
+ {
+  "id": "069",
+  "name": "Majšperk",
+  "region": "Podravska",
+  "population": 4009
+ },
+ {
+  "id": "198",
+  "name": "Makole",
+  "region": "Podravska",
+  "population": 2052
+ },
+ {
+  "id": "070",
+  "name": "Maribor",
+  "region": "Podravska",
+  "population": 115148
+ },
+ {
+  "id": "168",
+  "name": "Markovci",
+  "region": "Podravska",
+  "population": 4050
+ },
+ {
+  "id": "071",
+  "name": "Medvode",
+  "region": "Osrednjeslovenska",
+  "population": 17566
+ },
+ {
+  "id": "072",
+  "name": "Mengeš",
+  "region": "Osrednjeslovenska",
+  "population": 8812
+ },
+ {
+  "id": "073",
+  "name": "Metlika",
+  "region": "Jugovzhodna Slovenija",
+  "population": 8552
+ },
+ {
+  "id": "074",
+  "name": "Mežica",
+  "region": "Koroška",
+  "population": 3536
+ },
+ {
+  "id": "169",
+  "name": "Miklavž na Dravskem polju",
+  "region": "Podravska",
+  "population": 7300
+ },
+ {
+  "id": "075",
+  "name": "Miren - Kostanjevica",
+  "region": "Goriška",
+  "population": 5069
+ },
+ {
+  "id": "212",
+  "name": "Mirna",
+  "region": "Jugovzhodna Slovenija",
+  "population": 2895
+ },
+ {
+  "id": "170",
+  "name": "Mirna Peč",
+  "region": "Jugovzhodna Slovenija",
+  "population": 3238
+ },
+ {
+  "id": "076",
+  "name": "Mislinja",
+  "region": "Koroška",
+  "population": 4489
+ },
+ {
+  "id": "199",
+  "name": "Mokronog - Trebelno",
+  "region": "Jugovzhodna Slovenija",
+  "population": 3320
+ },
+ {
+  "id": "077",
+  "name": "Moravče",
+  "region": "Osrednjeslovenska",
+  "population": 5683
+ },
+ {
+  "id": "078",
+  "name": "Moravske Toplice",
+  "region": "Pomurska",
+  "population": 5967
+ },
+ {
+  "id": "079",
+  "name": "Mozirje",
+  "region": "Savinjska",
+  "population": 4438
+ },
+ {
+  "id": "080",
+  "name": "Murska Sobota",
+  "region": "Pomurska",
+  "population": 18317
+ },
+ {
+  "id": "081",
+  "name": "Muta",
+  "region": "Koroška",
+  "population": 3329
+ },
+ {
+  "id": "082",
+  "name": "Naklo",
+  "region": "Gorenjska",
+  "population": 5494
+ },
+ {
+  "id": "083",
+  "name": "Nazarje",
+  "region": "Savinjska",
+  "population": 2681
+ },
+ {
+  "id": "084",
+  "name": "Nova Gorica",
+  "region": "Goriška",
+  "population": 31781
+ },
+ {
+  "id": "085",
+  "name": "Novo mesto",
+  "region": "Jugovzhodna Slovenija",
+  "population": 38678
+ },
+ {
+  "id": "086",
+  "name": "Odranci",
+  "region": "Pomurska",
+  "population": 1609
+ },
+ {
+  "id": "171",
+  "name": "Oplotnica",
+  "region": "Podravska",
+  "population": 4203
+ },
+ {
+  "id": "087",
+  "name": "Ormož",
+  "region": "Podravska",
+  "population": 11792
+ },
+ {
+  "id": "088",
+  "name": "Osilnica",
+  "region": "Jugovzhodna Slovenija",
+  "population": 326
+ },
+ {
+  "id": "089",
+  "name": "Pesnica",
+  "region": "Podravska",
+  "population": 7879
+ },
+ {
+  "id": "090",
+  "name": "Piran",
+  "aliases": [
+   "Piran/Pirano",
+   "Pirano"
+  ],
+  "region": "Obalno-kraška",
+  "population": 18206
+ },
+ {
+  "id": "091",
+  "name": "Pivka",
+  "region": "Primorsko-notranjska",
+  "population": 6168
+ },
+ {
+  "id": "092",
+  "name": "Podčetrtek",
+  "region": "Savinjska",
+  "population": 3699
+ },
+ {
+  "id": "172",
+  "name": "Podlehnik",
+  "region": "Podravska",
+  "population": 1828
+ },
+ {
+  "id": "093",
+  "name": "Podvelka",
+  "region": "Koroška",
+  "population": 2176
+ },
+ {
+  "id": "200",
+  "name": "Poljčane",
+  "region": "Podravska",
+  "population": 4327
+ },
+ {
+  "id": "173",
+  "name": "Polzela",
+  "region": "Savinjska",
+  "population": 6668
+ },
+ {
+  "id": "094",
+  "name": "Postojna",
+  "region": "Primorsko-notranjska",
+  "population": 17192
+ },
+ {
+  "id": "174",
+  "name": "Prebold",
+  "region": "Savinjska",
+  "population": 5318
+ },
+ {
+  "id": "095",
+  "name": "Preddvor",
+  "region": "Gorenjska",
+  "population": 3946
+ },
+ {
+  "id": "175",
+  "name": "Prevalje",
+  "region": "Koroška",
+  "population": 6668
+ },
+ {
+  "id": "096",
+  "name": "Ptuj",
+  "region": "Podravska",
+  "population": 23898
+ },
+ {
+  "id": "097",
+  "name": "Puconci",
+  "region": "Pomurska",
+  "population": 5800
+ },
+ {
+  "id": "098",
+  "name": "Rače - Fram",
+  "region": "Podravska",
+  "population": 8363
+ },
+ {
+  "id": "099",
+  "name": "Radeče",
+  "region": "Posavska",
+  "population": 4046
+ },
+ {
+  "id": "100",
+  "name": "Radenci",
+  "region": "Pomurska",
+  "population": 5064
+ },
+ {
+  "id": "101",
+  "name": "Radlje ob Dravi",
+  "region": "Koroška",
+  "population": 6229
+ },
+ {
+  "id": "102",
+  "name": "Radovljica",
+  "region": "Gorenjska",
+  "population": 19359
+ },
+ {
+  "id": "103",
+  "name": "Ravne na Koroškem",
+  "region": "Koroška",
+  "population": 11227
+ },
+ {
+  "id": "176",
+  "name": "Razkrižje",
+  "region": "Pomurska",
+  "population": 1231
+ },
+ {
+  "id": "209",
+  "name": "Rečica ob Savinji",
+  "region": "Savinjska",
+  "population": 2300
+ },
+ {
+  "id": "201",
+  "name": "Renče - Vogrsko",
+  "region": "Goriška",
+  "population": 4424
+ },
+ {
+  "id": "104",
+  "name": "Ribnica",
+  "region": "Jugovzhodna Slovenija",
+  "population": 9825
+ },
+ {
+  "id": "177",
+  "name": "Ribnica na Pohorju",
+  "region": "Koroška",
+  "population": 1071
+ },
+ {
+  "id": "106",
+  "name": "Rogaška Slatina",
+  "region": "Savinjska",
+  "population": 11679
+ },
+ {
+  "id": "105",
+  "name": "Rogašovci",
+  "region": "Pomurska",
+  "population": 3027
+ },
+ {
+  "id": "107",
+  "name": "Rogatec",
+  "region": "Savinjska",
+  "population": 3081
+ },
+ {
+  "id": "108",
+  "name": "Ruše",
+  "region": "Podravska",
+  "population": 7157
+ },
+ {
+  "id": "178",
+  "name": "Selnica ob Dravi",
+  "region": "Podravska",
+  "population": 4408
+ },
+ {
+  "id": "109",
+  "name": "Semič",
+  "region": "Jugovzhodna Slovenija",
+  "population": 3780
+ },
+ {
+  "id": "110",
+  "name": "Sevnica",
+  "region": "Posavska",
+  "population": 17602
+ },
+ {
+  "id": "111",
+  "name": "Sežana",
+  "region": "Obalno-kraška",
+  "population": 13669
+ },
+ {
+  "id": "112",
+  "name": "Slovenj Gradec",
+  "region": "Koroška",
+  "population": 17063
+ },
+ {
+  "id": "113",
+  "name": "Slovenska Bistrica",
+  "region": "Podravska",
+  "population": 26363
+ },
+ {
+  "id": "114",
+  "name": "Slovenske Konjice",
+  "region": "Savinjska",
+  "population": 15534
+ },
+ {
+  "id": "179",
+  "name": "Sodražica",
+  "region": "Jugovzhodna Slovenija",
+  "population": 2352
+ },
+ {
+  "id": "180",
+  "name": "Solčava",
+  "region": "Savinjska",
+  "population": 493
+ },
+ {
+  "id": "202",
+  "name": "Središče ob Dravi",
+  "region": "Podravska",
+  "population": 1827
+ },
+ {
+  "id": "115",
+  "name": "Starše",
+  "region": "Podravska",
+  "population": 4111
+ },
+ {
+  "id": "203",
+  "name": "Straža",
+  "region": "Jugovzhodna Slovenija",
+  "population": 4000
+ },
+ {
+  "id": "181",
+  "name": "Sveta Ana",
+  "region": "Podravska",
+  "population": 2347
+ },
+ {
+  "id": "204",
+  "name": "Sveta Trojica v Slovenskih goricah",
+  "aliases": [
+   "Sveta Trojica v Slov. goricah"
+  ],
+  "region": "Podravska",
+  "population": 2297
+ },
+ {
+  "id": "182",
+  "name": "Sveti Andraž v Slovenskih goricah",
+  "aliases": [
+   "Sveti Andraž v Slov. goricah"
+  ],
+  "region": "Podravska",
+  "population": 1191
+ },
+ {
+  "id": "116",
+  "name": "Sveti Jurij ob Ščavnici",
+  "region": "Pomurska",
+  "population": 2795
+ },
+ {
+  "id": "210",
+  "name": "Sveti Jurij v Slovenskih goricah",
+  "aliases": [
+   "Sveti Jurij v Slov. goricah"
+  ],
+  "region": "Podravska",
+  "population": 2238
+ },
+ {
+  "id": "205",
+  "name": "Sveti Tomaž",
+  "region": "Podravska",
+  "population": 1966
+ },
+ {
+  "id": "033",
+  "name": "Šalovci",
+  "region": "Pomurska",
+  "population": 1342
+ },
+ {
+  "id": "183",
+  "name": "Šempeter - Vrtojba",
+  "region": "Goriška",
+  "population": 6451
+ },
+ {
+  "id": "117",
+  "name": "Šenčur",
+  "region": "Gorenjska",
+  "population": 9041
+ },
+ {
+  "id": "118",
+  "name": "Šentilj",
+  "region": "Podravska",
+  "population": 8371
+ },
+ {
+  "id": "119",
+  "name": "Šentjernej",
+  "region": "Jugovzhodna Slovenija",
+  "population": 7446
+ },
+ {
+  "id": "120",
+  "name": "Šentjur",
+  "region": "Savinjska",
+  "population": 19548
+ },
+ {
+  "id": "211",
+  "name": "Šentrupert",
+  "region": "Jugovzhodna Slovenija",
+  "population": 2915
+ },
+ {
+  "id": "121",
+  "name": "Škocjan",
+  "region": "Jugovzhodna Slovenija",
+  "population": 3531
+ },
+ {
+  "id": "122",
+  "name": "Škofja Loka",
+  "region": "Gorenjska",
+  "population": 23850
+ },
+ {
+  "id": "123",
+  "name": "Škofljica",
+  "region": "Osrednjeslovenska",
+  "population": 12199
+ },
+ {
+  "id": "124",
+  "name": "Šmarje pri Jelšah",
+  "region": "Savinjska",
+  "population": 10784
+ },
+ {
+  "id": "206",
+  "name": "Šmarješke Toplice",
+  "region": "Jugovzhodna Slovenija",
+  "population": 3606
+ },
+ {
+  "id": "125",
+  "name": "Šmartno ob Paki",
+  "region": "Savinjska",
+  "population": 3436
+ },
+ {
+  "id": "194",
+  "name": "Šmartno pri Litiji",
+  "region": "Osrednjeslovenska",
+  "population": 5854
+ },
+ {
+  "id": "126",
+  "name": "Šoštanj",
+  "region": "Savinjska",
+  "population": 9007
+ },
+ {
+  "id": "127",
+  "name": "Štore",
+  "region": "Savinjska",
+  "population": 4542
+ },
+ {
+  "id": "184",
+  "name": "Tabor",
+  "region": "Savinjska",
+  "population": 1833
+ },
+ {
+  "id": "010",
+  "name": "Tišina",
+  "region": "Pomurska",
+  "population": 3908
+ },
+ {
+  "id": "128",
+  "name": "Tolmin",
+  "region": "Goriška",
+  "population": 10661
+ },
+ {
+  "id": "129",
+  "name": "Trbovlje",
+  "region": "Zasavska",
+  "population": 15784
+ },
+ {
+  "id": "130",
+  "name": "Trebnje",
+  "region": "Jugovzhodna Slovenija",
+  "population": 13855
+ },
+ {
+  "id": "185",
+  "name": "Trnovska vas",
+  "region": "Podravska",
+  "population": 1400
+ },
+ {
+  "id": "186",
+  "name": "Trzin",
+  "region": "Osrednjeslovenska",
+  "population": 4000
+ },
+ {
+  "id": "131",
+  "name": "Tržič",
+  "region": "Gorenjska",
+  "population": 15044
+ },
+ {
+  "id": "132",
+  "name": "Turnišče",
+  "region": "Pomurska",
+  "population": 3070
+ },
+ {
+  "id": "133",
+  "name": "Velenje",
+  "region": "Savinjska",
+  "population": 33873
+ },
+ {
+  "id": "187",
+  "name": "Velika Polana",
+  "region": "Pomurska",
+  "population": 1379
+ },
+ {
+  "id": "134",
+  "name": "Velike Lašče",
+  "region": "Osrednjeslovenska",
+  "population": 4548
+ },
+ {
+  "id": "188",
+  "name": "Veržej",
+  "region": "Pomurska",
+  "population": 1361
+ },
+ {
+  "id": "135",
+  "name": "Videm",
+  "region": "Podravska",
+  "population": 5612
+ },
+ {
+  "id": "136",
+  "name": "Vipava",
+  "region": "Goriška",
+  "population": 5866
+ },
+ {
+  "id": "137",
+  "name": "Vitanje",
+  "region": "Savinjska",
+  "population": 2200
+ },
+ {
+  "id": "138",
+  "name": "Vodice",
+  "region": "Osrednjeslovenska",
+  "population": 5291
+ },
+ {
+  "id": "139",
+  "name": "Vojnik",
+  "region": "Savinjska",
+  "population": 9360
+ },
+ {
+  "id": "189",
+  "name": "Vransko",
+  "region": "Savinjska",
+  "population": 2822
+ },
+ {
+  "id": "140",
+  "name": "Vrhnika",
+  "region": "Osrednjeslovenska",
+  "population": 18296
+ },
+ {
+  "id": "141",
+  "name": "Vuzenica",
+  "region": "Koroška",
+  "population": 2594
+ },
+ {
+  "id": "142",
+  "name": "Zagorje ob Savi",
+  "region": "Zasavska",
+  "population": 16324
+ },
+ {
+  "id": "143",
+  "name": "Zavrč",
+  "region": "Podravska",
+  "population": 1453
+ },
+ {
+  "id": "144",
+  "name": "Zreče",
+  "region": "Savinjska",
+  "population": 6657
+ },
+ {
+  "id": "190",
+  "name": "Žalec",
+  "region": "Savinjska",
+  "population": 21737
+ },
+ {
+  "id": "146",
+  "name": "Železniki",
+  "region": "Gorenjska",
+  "population": 6629
+ },
+ {
+  "id": "191",
+  "name": "Žetale",
+  "region": "Podravska",
+  "population": 1299
+ },
+ {
+  "id": "147",
+  "name": "Žiri",
+  "region": "Gorenjska",
+  "population": 5159
+ },
+ {
+  "id": "192",
+  "name": "Žirovnica",
+  "region": "Gorenjska",
+  "population": 4515
+ },
+ {
+  "id": "193",
+  "name": "Žužemberk",
+  "region": "Jugovzhodna Slovenija",
+  "population": 4708
+ }
+]

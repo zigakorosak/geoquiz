@@ -1076,3 +1076,169 @@ button:disabled {
 .game-summary button {
   align-self: center;
 }
+
+/* ---------- Slovenian towns: population step (populationStep.js) ---------- */
+
+.population-step > * {
+  width: 100%;
+  max-width: 32rem;
+  align-self: center;
+}
+
+.population-step .wizard-back {
+  align-self: center;
+  width: auto;
+  margin-inline-end: auto;
+}
+
+.population-presets,
+.population-rounds {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+}
+
+.population-rounds {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.population-preset {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.5em 0.6em;
+}
+
+.population-rounds-title {
+  margin: 0;
+}
+
+.population-readout {
+  text-align: center;
+  margin: 0 0 0.75rem;
+  font-size: 1.1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Two range inputs stacked on one track: only their thumbs take input. */
+.population-track {
+  position: relative;
+  height: 2.5rem;
+  margin: 0 0.75rem;
+}
+
+.population-track::before,
+.population-fill {
+  content: "";
+  position: absolute;
+  top: 50%;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 3px;
+}
+
+.population-track::before {
+  left: 0;
+  right: 0;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+}
+
+.population-fill {
+  background: var(--accent);
+}
+
+.population-track input[type="range"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: none;
+  pointer-events: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.population-track input.population-thumb--top {
+  z-index: 1;
+}
+
+.population-track input[type="range"]::-webkit-slider-runnable-track {
+  background: none;
+}
+
+.population-track input[type="range"]::-moz-range-track {
+  background: none;
+}
+
+.population-track input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  pointer-events: auto;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: var(--text);
+  border: 3px solid var(--accent);
+  cursor: grab;
+}
+
+.population-track input[type="range"]::-moz-range-thumb {
+  pointer-events: auto;
+  width: 1.6rem;
+  height: 1.6rem;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: var(--text);
+  border: 3px solid var(--accent);
+  cursor: grab;
+}
+
+.population-track input[type="range"]:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.population-track input[type="range"]:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.population-urban {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: var(--text-dim);
+}
+
+.population-urban input {
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: var(--accent);
+}
+
+.population-start {
+  width: auto;
+  margin-top: 0;
+}
+
+/* Facts under a result (datasets.js `describe`). */
+.feedback-area {
+  flex-direction: column;
+  align-items: center;
+}
+
+.answer-facts {
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 0.85rem;
+}
+
+.map-overlay .answer-facts {
+  background: rgba(10, 14, 22, 0.78);
+  border-radius: 10px;
+  padding: 0.15em 0.6em;
+  margin-top: 0.25rem;
+}

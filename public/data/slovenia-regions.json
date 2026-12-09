@@ -1,0 +1,74 @@
+[
+ {
+  "id": "SI031",
+  "name": "Pomurska",
+  "population": 112740,
+  "municipalities": 27
+ },
+ {
+  "id": "SI032",
+  "name": "Podravska",
+  "population": 332813,
+  "municipalities": 41
+ },
+ {
+  "id": "SI033",
+  "name": "Koroška",
+  "population": 70108,
+  "municipalities": 12
+ },
+ {
+  "id": "SI034",
+  "name": "Savinjska",
+  "population": 263137,
+  "municipalities": 31
+ },
+ {
+  "id": "SI035",
+  "name": "Zasavska",
+  "population": 56927,
+  "municipalities": 4
+ },
+ {
+  "id": "SI036",
+  "name": "Posavska",
+  "population": 76028,
+  "municipalities": 6
+ },
+ {
+  "id": "SI037",
+  "name": "Jugovzhodna Slovenija",
+  "population": 148901,
+  "municipalities": 21
+ },
+ {
+  "id": "SI038",
+  "name": "Primorsko-notranjska",
+  "population": 53458,
+  "municipalities": 6
+ },
+ {
+  "id": "SI041",
+  "name": "Osrednjeslovenska",
+  "population": 573181,
+  "municipalities": 25
+ },
+ {
+  "id": "SI042",
+  "name": "Gorenjska",
+  "population": 209939,
+  "municipalities": 18
+ },
+ {
+  "id": "SI043",
+  "name": "Goriška",
+  "population": 117783,
+  "municipalities": 13
+ },
+ {
+  "id": "SI044",
+  "name": "Obalno-kraška",
+  "population": 120092,
+  "municipalities": 8
+ }
+]

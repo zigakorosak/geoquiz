@@ -60,6 +60,81 @@ export const datasetMeta = {
     supportsRegionFilter: false,
     supportsSovereigntyFilter: false,
   },
+  // Slovenia (scripts/generate-slovenia-data.mjs): every settlement, the
+  // 212 municipalities and the 12 statistical regions, all on one
+  // topology (municipality and region shapes). Picked from the Slovenia
+  // subject (subjects.js), not the region step.
+  "si-towns": {
+    key: "si-towns",
+    label: "Slovenian towns",
+    itemsUrl: `${import.meta.env?.BASE_URL ?? "/"}data/slovenia-towns.json`,
+    topologyUrl: `${import.meta.env?.BASE_URL ?? "/"}data/slovenia-topology.json`,
+    // Towns are points, so the map shows municipalities; each town's
+    // `featureId` is its municipality's, which is what frames the map and
+    // decides what's muted (game.js). No shape per item, so no answering
+    // by clicking one (gameWizard.js's availableAnswerKinds).
+    topologyObject: "municipalities",
+    pointItems: true,
+    attributeKeys: ["name", "point", "municipality", "region"],
+    projection: "slovenia",
+    // The statistical regions, from slovenianRegions (regions.js).
+    supportsRegionFilter: true,
+    regionsKey: "slovenia",
+    supportsSovereigntyFilter: false,
+    // A population range step and a round count (ui/populationStep.js):
+    // 6,000 settlements is no single game.
+    populationFilter: true,
+    // How close a dropped pin has to be to count (inputs.js). The whole
+    // country is ~250 km across; 5 km tells Kranj from Škofja Loka.
+    pinRadiusKm: 5,
+    // The file is rows, not objects (the host doesn't compress JSON, and
+    // 6,000 objects with repeated keys are ~1 MB).
+    parse: ({ year, municipalities, towns }) =>
+      towns.map(([code, name, population, lat, lon, urban, aliases]) => {
+        const [municipality, region] = municipalities[code.slice(0, 3)];
+        return {
+          id: `t${code}`,
+          name,
+          aliases: aliases ?? [],
+          population,
+          populationYear: year,
+          urban: urban === 1,
+          latlng: [lat, lon],
+          municipality,
+          region,
+          featureId: code.slice(0, 3),
+        };
+      }),
+    // Shown under the result.
+    describe: (t) =>
+      `${t.name}: ${t.population.toLocaleString("en")} people (${t.populationYear}) · ` +
+      `${t.urban ? "official town · " : ""}${t.municipality} municipality · ${t.region}`,
+  },
+  "si-municipalities": {
+    key: "si-municipalities",
+    label: "Slovenian municipalities",
+    itemsUrl: `${import.meta.env?.BASE_URL ?? "/"}data/slovenia-municipalities.json`,
+    topologyUrl: `${import.meta.env?.BASE_URL ?? "/"}data/slovenia-topology.json`,
+    topologyObject: "municipalities",
+    attributeKeys: ["name", "location", "region"],
+    projection: "slovenia",
+    supportsRegionFilter: true,
+    regionsKey: "slovenia",
+    supportsSovereigntyFilter: false,
+    describe: (m) => `${m.name}: ${m.population.toLocaleString("en")} people · ${m.region}`,
+  },
+  "si-regions": {
+    key: "si-regions",
+    label: "Slovenian regions",
+    itemsUrl: `${import.meta.env?.BASE_URL ?? "/"}data/slovenia-regions.json`,
+    topologyUrl: `${import.meta.env?.BASE_URL ?? "/"}data/slovenia-topology.json`,
+    topologyObject: "regions",
+    attributeKeys: ["name", "location"],
+    projection: "slovenia",
+    supportsRegionFilter: false,
+    supportsSovereigntyFilter: false,
+    describe: (r) => `${r.name}: ${r.population.toLocaleString("en")} people · ${r.municipalities} municipalities`,
+  },
 };
 
 // Items and topology are cached (and fetched) *separately*, because they
@@ -87,9 +162,9 @@ const fetchJson = (url) =>
     return r.json();
   });
 
-function cachedFetch(cache, key, url) {
+function cachedFetch(cache, key, url, parse) {
   if (!cache.has(key)) {
-    const promise = fetchJson(url);
+    const promise = parse ? fetchJson(url).then(parse) : fetchJson(url);
     promise.catch(() => {
       if (cache.get(key) === promise) cache.delete(key);
     });
@@ -103,7 +178,7 @@ function cachedFetch(cache, key, url) {
 export function loadItems(key) {
   const meta = datasetMeta[key];
   if (!meta) return Promise.reject(new Error(`Unknown dataset: ${key}`));
-  return cachedFetch(itemsCache, key, meta.itemsUrl);
+  return cachedFetch(itemsCache, key, meta.itemsUrl, meta.parse);
 }
 
 // The heavyweight half: the map topology. Only awaited where a map is
@@ -111,7 +186,8 @@ export function loadItems(key) {
 export function loadTopology(key) {
   const meta = datasetMeta[key];
   if (!meta) return Promise.reject(new Error(`Unknown dataset: ${key}`));
-  return cachedFetch(topologyCache, key, meta.topologyUrl);
+  // Keyed by URL: the three Slovenia datasets share one topology.
+  return cachedFetch(topologyCache, meta.topologyUrl, meta.topologyUrl);
 }
 
 export async function loadDataset(key) {

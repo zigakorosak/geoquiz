@@ -9,8 +9,8 @@
 //   new name, so a cached one is never stale.
 // - data/*.json: same names across deploys but regenerated with the code
 //   (a new field in countries.json ships with the JS that reads it), so
-//   network-first like the page, never stale while online. All four are
-//   precached at install (~1 MB) so every map works offline from the
+//   network-first like the page, never stale while online. All of them
+//   are precached at install (~1.5 MB) so every map works offline from the
 //   first visit.
 // - data/flags/, data/emblems/ (~14 MB of PNGs, rarely change): cached the
 //   first time they're shown, then stale-while-revalidate. Not precached —
@@ -25,7 +25,8 @@ const NETWORK_TIMEOUT = 3000;
 const url = (path) => new URL(path, self.location).href;
 const PAGE = url("./");
 const STATIC = ["favicon.svg", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png"].map(url);
-const DATA_JSON = ["countries.json", "world-50m.json", "us-states.json", "us-states-topology.json", "china.json", "china-topology.json"]
+const DATA_JSON = ["countries.json", "world-50m.json", "us-states.json", "us-states-topology.json", "china.json", "china-topology.json",
+  "slovenia-towns.json", "slovenia-municipalities.json", "slovenia-regions.json", "slovenia-topology.json"]
   .map((f) => url(`data/${f}`));
 
 // Script and stylesheet URLs in the built index.html.

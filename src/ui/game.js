@@ -17,11 +17,11 @@ import { onTap } from "../map/taps.js";
 
 export function renderGame(
   container,
-  { dataset, regionItems, region, keepZoom, questionAttr, answerAttr, answerKind, answerOptionCount, pinTarget },
+  { dataset, regionItems, region, keepZoom, questionAttr, answerAttr, answerKind, answerOptionCount, pinTarget, roundCount },
   onBack,
   onExit
 ) {
-  const session = new QuizSession({ dataset, questionAttr, answerAttr });
+  const session = new QuizSession({ dataset, questionAttr, answerAttr, roundCount });
   // answerAttr can support more than one input style (e.g. "name" via
   // typing or multiple choice — see attributes.js); the wizard picks a
   // specific one and passes it as answerKind, falling back to the
@@ -43,12 +43,17 @@ export function renderGame(
   // fully playable and rendered; they're just not what the view centers
   // on. Null (World, or a dataset with no region concept) means "frame
   // everything".
+  //
+  // An item drawn as a point rather than a shape (a Slovenian town) names
+  // the shape it sits in as `featureId` (its municipality): that's what
+  // frames the view and what's playable.
+  const shapeOf = (i) => i.featureId ?? i.id;
   const focusIds =
     region && region.key !== "world"
       ? new Set(
           (regionItems ?? dataset.items)
             .filter((i) => !region.fitExclude?.has(i.name))
-            .map((i) => i.id)
+            .map(shapeOf)
         )
       : null;
 
@@ -59,7 +64,11 @@ export function renderGame(
   // Id-less terrain shapes (Siachen Glacier, Indian Ocean Ter.) are a
   // separate case — plain ground, never muted — see WorldMap.js's
   // `.country--terrain`.
-  const playableIds = new Set(dataset.items.map((i) => i.id));
+  //
+  // Towns: the whole chosen region's municipalities, not only the ones
+  // with a town in this game's population range — a pin map of Slovenia
+  // with every village-only municipality muted would be a patchwork.
+  const playableIds = new Set((dataset.pointItems ? regionItems ?? dataset.items : dataset.items).map(shapeOf));
 
   container.innerHTML = "";
   const root = document.createElement("div");
@@ -101,7 +110,7 @@ export function renderGame(
     answerWidget?.cleanup();
     renderGame(
       container,
-      { dataset, regionItems, region, keepZoom, questionAttr, answerAttr, answerKind, answerOptionCount, pinTarget },
+      { dataset, regionItems, region, keepZoom, questionAttr, answerAttr, answerKind, answerOptionCount, pinTarget, roundCount },
       onBack,
       onExit
     );
@@ -174,7 +183,7 @@ export function renderGame(
   // the feedback line — a sibling *below* that now-enormous box, not
   // inside it — landed at the very bottom of the screen, visibly far from
   // the flag/text the player was just looking at.
-  const isPromptMap = questionAttr.promptKind === "map-highlight";
+  const isPromptMap = questionAttr.promptKind === "map-highlight" || questionAttr.promptKind === "map-point";
   const isAnswerMap = resolvedAnswerKind.startsWith("map");
   promptArea.classList.toggle("prompt-area--map", isPromptMap);
   answerArea.classList.toggle("answer-area--map", isAnswerMap);
@@ -297,6 +306,15 @@ export function renderGame(
     if (phase !== "answering" || selection == null) return;
     const result = session.submitAnswer(selection);
     answerWidget.showResult(result);
+    // Facts about the place, for datasets that have them (Slovenia's
+    // population, municipality and region — datasets.js `describe`).
+    const facts = dataset.describe?.(result.item);
+    if (facts) {
+      const el = document.createElement("div");
+      el.className = "answer-facts";
+      el.textContent = facts;
+      feedbackArea.appendChild(el);
+    }
     roundTimes.push(stopTimer());
     phase = "result";
     updateHeader();
@@ -418,7 +436,7 @@ export function renderGame(
         // here silently reverts to its default on replay (pinTarget was
         // once missing, so a Capital-scored pin game replayed as
         // Region-scored).
-        { dataset, regionItems, region, keepZoom, questionAttr, answerAttr, answerKind, answerOptionCount, pinTarget },
+        { dataset, regionItems, region, keepZoom, questionAttr, answerAttr, answerKind, answerOptionCount, pinTarget, roundCount },
         onBack,
         onExit
       )

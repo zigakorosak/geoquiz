@@ -21,6 +21,7 @@ const exploreMaps = [
   { datasetKey: "countries", label: "World" },
   { datasetKey: "us-states", label: "USA" },
   { datasetKey: "china", label: "China" },
+  { datasetKey: "si-municipalities", label: "Slovenia" },
 ];
 
 function showMap() {

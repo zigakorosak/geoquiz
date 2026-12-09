@@ -45,6 +45,22 @@ const renderers = {
     map.highlight(item.id);
     return { cleanup: () => map.destroy(), getTransform: () => map.getTransform() };
   },
+
+  // A town (core/attributes.js "point"): a marker at its own coordinates
+  // over the municipality map, framed on the game's region, not the town —
+  // zooming to it would give it away.
+  "map-point": (container, { item, dataset, focusIds, playableIds, initialTransform }) => {
+    const map = new WorldMap(container, {
+      topology: dataset.topology,
+      objectKey: dataset.topologyObject,
+      focusIds,
+      playableIds,
+      projection: dataset.projection,
+      initialTransform,
+    });
+    map.showCapital(item.latlng);
+    return { cleanup: () => map.destroy(), getTransform: () => map.getTransform() };
+  },
 };
 
 export function renderPrompt(container, kind, ctx) {

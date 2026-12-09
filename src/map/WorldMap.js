@@ -5,7 +5,7 @@
 // matching item ids works the same way, so a second map-based dataset
 // (US states) reuses it with only its `projection` config differing.
 
-import { geoNaturalEarth1, geoIdentity, geoConicEqualArea, geoAlbersUsa, geoPath } from "d3-geo";
+import { geoNaturalEarth1, geoIdentity, geoConicEqualArea, geoAlbersUsa, geoTransverseMercator, geoPath } from "d3-geo";
 import { feature, mesh, merge, neighbors } from "topojson-client";
 import { zoom, zoomIdentity } from "d3-zoom";
 import { select } from "d3-selection";
@@ -32,6 +32,9 @@ const PROJECTIONS = {
   // Alaska and Hawaii moved into insets. Real lon/lat in, and invertible
   // inside the insets too, so pin modes and capital distances work.
   albersUsa: () => geoAlbersUsa(),
+  // Slovenia (generate-slovenia-data.mjs): transverse Mercator on 15°E,
+  // the projection of the national grid (D96/TM).
+  slovenia: () => geoTransverseMercator().rotate([-15, 0]),
 };
 // Both thresholds below are *ratios* against a map's own "even-split"
 // reference area — (viewport width × height) / playable feature count,

@@ -1713,6 +1713,66 @@ per state, no capital/area/etc. — nothing currently reads more than that;
 easy to extend when a `capital` attribute exists) at `public/data/
 us-states.json` + `us-states-topology.json`.
 
+**Slovenia** comes from `scripts/generate-slovenia-data.mjs`
+(`npm run generate-slovenia-data`), which downloads its sources into
+`node_modules/.cache/slovenia/` once:
+
+- **SURS SiStat** 05C5003S — population of every settlement (naselje) on
+  1 January of the latest year, keyed by its 6-digit code (3 digits
+  municipality + 3 settlement); H232S — which are officially urban
+  (*mestna naselja*, 104). Settlements split between municipalities
+  ("Grobelno - del") are merged back into one, populations summed.
+- **Points**: GURS's settlement register needs registration, so each
+  settlement is matched by name to a **GeoNames** place (CC BY 4.0) lying
+  inside its municipality (or within 2 km of it — GISCO's 1:1M borders are
+  generalised), **Wikidata** (CC0) as the fallback. A match on a place's
+  own name beats one on an alternate name, and no two settlements take the
+  same source point. SURS abbreviates long names ("Lenart v Slov.
+  goricah"); `EXPANSIONS` writes them out, the short form stays accepted
+  when typed. Today every settlement with a population figure gets a
+  point (one without would be dropped and logged; more than 40 stops the
+  script); the two SURS lists without a figure (Košaki, Razbore-K. o.
+  Poljane) are left out. ~15 neighbouring pairs share one rounded GeoNames
+  point (logged, harmless at a 5 km pin radius).
+- **Display names are unique**: a repeated name gets its municipality,
+  "Brezje (Radovljica)", except the municipality's namesake ("Jesenice";
+  the village is "Jesenice (Brežice)"). Bilingual names show the Slovene
+  part ("Koper"), the rest is an alias.
+- **Shapes**: Eurostat GISCO LAU 2024 (212 municipalities) and NUTS 2024
+  level 3 (12 statistical regions; © EuroGeographics). Regions are
+  *merged from* municipalities (NUTS only says which region each is in),
+  so the two layers share arcs. One topology, two objects,
+  `municipalities` and `regions`; projection `slovenia` (transverse
+  Mercator on 15°E, as the national grid).
+- `slovenia-towns.json` is rows, not objects (~330 KB instead of ~1 MB —
+  the host doesn't gzip JSON); `datasetMeta["si-towns"].parse` expands it.
+
+Three datasets use it — `si-towns`, `si-municipalities`, `si-regions` —
+reached from the **Slovenia** subject, which has `children` (the wizard
+asks which one). Towns are the first *point* dataset (`pointItems`): each
+town's `featureId` is its municipality, which is what game.js frames on
+and makes playable (the whole chosen region's municipalities, not just
+the ones with a town in range). New pieces for it:
+
+- Attribute `point` (prompt `map-point`: a marker over the municipality
+  map, framed on the region, never zoomed to the town; answer `map-pin`
+  with `pinTarget: "point"`: right within `pinRadiusKm`, 5 km). Attribute
+  `municipality` (shared, like `region`). `region:point` and
+  `municipality:point` are incompatible pairs, and `map-region-click`
+  is pruned for point datasets (no shape per town to click).
+- Region filter per dataset: `regionsKey: "slovenia"` → `slovenianRegions`
+  (All of Slovenia + 12) in regions.js, via `regionsFor(meta)`.
+- `populationFilter`: a step after the region (ui/populationStep.js) —
+  two-handled slider on a log-ish ladder (0 … 100,000, no limit), presets
+  (Cities 10k+, Large towns 5k+, Official towns, Towns 2k+, Big villages
+  1k+, Villages 100–1,000, Hamlets under 100, Everything) with their
+  counts, an official-towns-only switch, and a round count (10/20/50/All).
+  The choice is remembered in localStorage (`geo-quiz-population`). It
+  reaches startGame as `itemFilter` + `roundCount` (QuizSession already
+  took a roundCount).
+- `describe(item)` on a dataset adds a facts line under each result
+  (population, official town, municipality, region).
+
 ## Current scope (v1)
 
 - Home screen with three destinations: Games, Map (free-explore), Settings.
@@ -1865,8 +1925,8 @@ maskable and Apple icons, the others are rendered from `favicon.svg`.
   old ones.
 - **`assets/*`**: cache-first (hashed names never go stale).
 - **`data/*.json`**: network-first like the page (same names across
-  deploys, regenerated alongside the code that reads them), all six
-  precached at install (~1 MB) so every map works offline from the first
+  deploys, regenerated alongside the code that reads them), all ten
+  precached at install (~1.5 MB) so every map works offline from the first
   visit.
 - **`data/flags/`, `data/emblems/`** (~14 MB): cached when first shown,
   then stale-while-revalidate; not precached, so offline image rounds only

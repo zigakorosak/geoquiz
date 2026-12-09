@@ -3,6 +3,27 @@
 Newest entries at the top. See `DESIGN.md` for the architecture this log
 refers to.
 
+## 2026-12-09 — Slovenia: towns, municipalities, regions
+
+New **Slovenia** subject with three games: Towns and villages (all 6,021
+settlements, SURS population on 1 January 2026), Municipalities (212) and
+Regions (the 12 statistical regions). Data and decisions: DESIGN.md "Data"
+→ Slovenia; generator `scripts/generate-slovenia-data.mjs`.
+
+- Towns: name → drop a pin (right within 5 km, distance to 0.1 km under
+  10 km), marker → type/pick the name, name ↔ municipality, name ↔ region.
+- Population step: two-handled slider, presets with counts, official
+  towns only, rounds 10/20/50/All; remembered between games.
+- Every Slovenia game (but Regions) can be limited to one region.
+- Result line with the place's facts (population, municipality, region).
+- Map → Slovenia explores the municipalities.
+
+Verified with Playwright in Chromium and Firefox (dev server): each
+wizard path (town pin, marker → typed name, name → municipality multiple
+choice, municipalities click, regions multiple choice, explore), slider
+drag of both handles, keyboard, the official-towns switch, the choice
+remembered after reload; no console errors.
+
 ## 2026-12-01 — Installable, works offline
 
 Web app manifest and icons (regular, maskable, Apple) and a service

@@ -20,11 +20,12 @@
 import { resolveAttributes } from "../core/attributes.js";
 import { subjects } from "../core/subjects.js";
 import { datasetMeta, loadDataset, loadItems } from "../core/datasets.js";
-import { regions, getRegion } from "../core/regions.js";
+import { regionsFor, getRegion } from "../core/regions.js";
 import { sovereigntyOptions } from "../core/sovereignty.js";
 import { loadSettings } from "../core/settings.js";
 import { renderChoiceScreen } from "./screenKit.js";
 import { renderGame } from "./game.js";
+import { renderPopulationStep } from "./populationStep.js";
 
 // A subject's own attributeKeys (see subjects.js) take priority over its
 // dataset's full list — this is what lets Countries and Capitals share
@@ -41,7 +42,10 @@ function promptAttributesFor(config) {
 // (see attributes.js's own comment), just not with flag/emblem's
 // picture-choice, which has no well-defined "correct" picture when the
 // question doesn't identify one specific country.
-const INCOMPATIBLE_ANSWER_PAIRS = new Set(["region:flag", "region:emblem"]);
+//
+// Same for a shared value against a town's point: "Gorenjska — drop a pin
+// on it" would only accept a pin near the one town the engine sampled.
+const INCOMPATIBLE_ANSWER_PAIRS = new Set(["region:flag", "region:emblem", "region:point", "municipality:point"]);
 
 function answerAttributesFor(config, excludeKey) {
   return resolveAttributes(config.subject.attributeKeys ?? config.meta.attributeKeys).filter(
@@ -85,9 +89,28 @@ function showSubjectStep(container, config, goBack, onExit) {
     disabledFn: (s) => !s.available,
     descFn: (s) => (s.available ? null : "Coming soon"),
     onPick: (s) => {
-      const meta = datasetMeta[s.datasetKey];
-      showQuestionStep(container, { ...config, subject: s, meta }, () => showSubjectStep(container, config, goBack, onExit), onExit);
+      const stepBack = () => showSubjectStep(container, config, goBack, onExit);
+      if (s.children) showSubSubjectStep(container, { ...config, subjectParent: s }, stepBack, onExit);
+      else showQuestionStep(container, { ...config, subject: s, meta: datasetMeta[s.datasetKey] }, stepBack, onExit);
     },
+    onBack: goBack,
+  });
+}
+
+// A subject with `children` (Slovenia: towns, municipalities, regions)
+// asks which one first; each child is a subject in its own right.
+function showSubSubjectStep(container, config, goBack, onExit) {
+  renderChoiceScreen(container, {
+    title: config.subjectParent.label,
+    options: config.subjectParent.children,
+    labelFn: (s) => s.label,
+    onPick: (s) =>
+      showQuestionStep(
+        container,
+        { ...config, subject: s, meta: datasetMeta[s.datasetKey] },
+        () => showSubSubjectStep(container, config, goBack, onExit),
+        onExit
+      ),
     onBack: goBack,
   });
 }
@@ -140,7 +163,12 @@ function availableAnswerKinds(config) {
   // than never having been declared on the "location" attribute at all;
   // attributes.js stays dataset-agnostic, datasetMeta.projection is
   // already the signal that distinguishes the two cases.
-  return config.answerAttr.answerKinds.filter((k) => k !== "map-pin" || config.meta.projection !== "identity");
+  //
+  // A dataset of points (Slovenian towns) has no shape per item to click,
+  // so its region can't be answered by clicking one.
+  return config.answerAttr.answerKinds.filter(
+    (k) => (k !== "map-pin" || config.meta.projection !== "identity") && !(k === "map-region-click" && config.meta.pointItems)
+  );
 }
 
 function goToAnswerKindOrSkip(container, config, goBack, onExit) {
@@ -179,6 +207,10 @@ function showAnswerKindStep(container, config, goBack, onExit) {
 function proceedWithAnswerKind(container, config, k, goBack, onExit) {
   if (k === "multiple-choice" || k === "picture-choice") {
     showOptionCountStep(container, { ...config, answerKind: k }, goBack, onExit);
+  } else if (k === "map-pin" && config.answerAttr.pinTarget) {
+    // The attribute itself says what a pin is scored against (a town's
+    // point) — nothing to ask.
+    goToRegionOrSkip(container, { ...config, answerKind: k, pinTarget: config.answerAttr.pinTarget }, goBack, onExit);
   } else if (k === "map-pin" && offersCapitalPinTarget(config)) {
     showPinTargetStep(container, { ...config, answerKind: k }, goBack, onExit);
   } else if (k === "map-pin") {
@@ -351,7 +383,7 @@ async function goToRegionOrSkip(container, config, goBack, onExit) {
 function showRegionStep(container, config, goBack, onExit) {
   renderChoiceScreen(container, {
     title: "Choose a map",
-    options: regions,
+    options: regionsFor(config.meta),
     labelFn: (r) => withCount(r.label, regionCount(config, r)),
     // A zero-count option would start a game with an empty round pool
     // (QuizSession's currentItem undefined -> the round screen throws).
@@ -418,12 +450,32 @@ function showSubRegionStep(container, config, goBack, onExit) {
 }
 
 function goToSovereigntyOrSkip(container, config, goBack, onExit) {
-  if (config.meta.supportsSovereigntyFilter) {
+  if (config.meta.populationFilter) {
+    showPopulationStep(container, config, goBack, onExit);
+  } else if (config.meta.supportsSovereigntyFilter) {
     const regionItems = config.loadedItems.filter(config.region.match);
     showSovereigntyStep(container, { ...config, regionItems }, goBack, onExit);
   } else {
     startGame(container, { ...config, sovereignty: sovereigntyOptions[0] }, goBack, onExit);
   }
+}
+
+// Towns: a population range (with presets) and how many rounds, on one
+// screen (ui/populationStep.js). Its filter rides along as `itemFilter`.
+function showPopulationStep(container, config, goBack, onExit) {
+  const items = config.loadedItems.filter(config.region.match).filter((item) => isAskable(item, config));
+  renderPopulationStep(container, {
+    title: config.region.key === "si-all" ? config.subject.label : `${config.subject.label}: ${config.region.label}`,
+    items,
+    onStart: ({ filter, roundCount }) =>
+      startGame(
+        container,
+        { ...config, sovereignty: sovereigntyOptions[0], itemFilter: filter, roundCount },
+        () => showPopulationStep(container, config, goBack, onExit),
+        onExit
+      ),
+    onBack: goBack,
+  });
 }
 
 function showSovereigntyStep(container, config, goBack, onExit) {
@@ -463,7 +515,10 @@ async function startGame(container, config, goBack, onExit) {
     // excluded one does.
     const dataset = {
       ...loaded,
-      items: regionItems.filter(config.sovereignty.match).filter((item) => isAskable(item, config)),
+      items: regionItems
+        .filter(config.sovereignty.match)
+        .filter(config.itemFilter ?? (() => true))
+        .filter((item) => isAskable(item, config)),
     };
     const settings = loadSettings();
     renderGame(
@@ -478,6 +533,7 @@ async function startGame(container, config, goBack, onExit) {
         answerKind: config.answerKind,
         answerOptionCount: config.optionCount,
         pinTarget: config.pinTarget,
+        roundCount: config.roundCount,
       },
       // The game header's Back button: returns to the wizard step the
       // player actually launched from (sovereignty picker when it was

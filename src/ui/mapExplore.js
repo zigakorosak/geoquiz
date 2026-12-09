@@ -23,7 +23,8 @@ export function renderMapExplore(container, { datasetKey = "countries", onBack, 
 
   const label = document.createElement("span");
   label.className = "explore-label";
-  label.textContent = { "us-states": "Tap a state", china: "Tap a province" }[datasetKey] ?? "Tap a country";
+  label.textContent =
+    { "us-states": "Tap a state", china: "Tap a province", "si-municipalities": "Tap a municipality" }[datasetKey] ?? "Tap a country";
 
   const randomButton = document.createElement("button");
   randomButton.type = "button";
